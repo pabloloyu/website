@@ -13,9 +13,10 @@
     "cta": "Let’s talk"
   },
   "Hero": {
-    "title": "An engineering team inside your business.",
-    "subtitle": "We design software and AI with the people who know your business. We build the infrastructure behind it and stay to run it with your team.",
-    "cta": "Talk to us about your project"
+    "title": "An <em>engineering</em> team inside your business.",
+    "subtitle": "We sit down with your people to understand their work. Together we design software and AI, test a first version and run the infrastructure behind it.",
+    "cta": "Tell us your idea",
+    "work": "Explore our work"
   },
   "Problem": {
     "label": "Where AI earns its place",

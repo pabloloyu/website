@@ -1,123 +1,103 @@
 .hero {
-  --studio-night: #0a100f;
-  position: relative;
+  --paper-stock: #f9eee2;
   isolation: isolate;
+  position: relative;
   overflow: clip;
-  margin-top: calc(-1 * var(--home-nav-height));
-  background: var(--studio-night);
-  color: #fafaf5;
-}
-.scene, .scene::after { position: absolute; inset: 0; pointer-events: none; }
-.scene { z-index: -1; overflow: hidden; }
-.scene picture { position: absolute; inset: 0; }
-.scene :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 40%; }
-.scene video { opacity: 0; }
-.scene video[data-visible="true"] { opacity: 1; }
-.scene::after {
-  content: "";
-  background: linear-gradient(0deg, rgb(7 12 14 / .77), transparent 32%),
-    linear-gradient(90deg, rgb(8 14 14 / .24), transparent 64%);
+  color: #152224;
+  background: var(--paper-stock);
 }
 .inner {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr);
-  align-items: end;
-  column-gap: 2rem;
-  min-height: clamp(39rem, 87svh, 63rem);
-  padding-top: calc(var(--home-nav-height) + 3.5rem);
-  padding-bottom: clamp(3rem, 6.6vh, 5rem);
+  display: flex;
+  align-items: center;
+  min-height: clamp(34rem, 43vw, 48rem);
+  padding-block: clamp(3.25rem, 5vw, 6rem);
 }
-.copy { width: 100%; }
+.copy { position: relative; width: 49%; }
 .discipline {
   display: flex;
-  gap: .7rem;
   align-items: center;
-  color: #dce5ed;
-  font: 550 .71rem/1.4 var(--font-mono);
-  letter-spacing: .095em;
+  gap: .75rem;
+  font: 600 .71rem/1.45 var(--font-mono);
   text-transform: uppercase;
+  letter-spacing: .085em;
 }
-.discipline::before { content: ""; width: 1.9rem; height: 3px; background: #528fff; }
+.discipline::before { content: ""; width: 1.8rem; height: 3px; background: #1659dd; }
 .copy h1 {
-  max-width: 15ch;
-  margin: clamp(1.2rem, 1.85vw, 2rem) 0 0;
-  font-size: clamp(4.2rem, 6.8vw, 7.65rem);
-  font-weight: 520;
-  line-height: .98;
+  margin: 1.15rem 0 0;
+  max-width: 13.7ch;
+  font-size: clamp(3.5rem, 5.8vw, 6.3rem);
+  line-height: .99;
   letter-spacing: -.069em;
+  font-weight: 565;
   text-wrap: balance;
 }
+.copy h1 em { color: #154fc9; font-style: normal; }
 .intro {
-  margin-top: clamp(1rem, 1.65vw, 1.65rem);
-  max-width: 41ch;
-  color: #e0e5e2;
-  font-size: clamp(1rem, 1.2vw, 1.22rem);
-  line-height: 1.51;
-  letter-spacing: -.015em;
+  max-width: 40ch;
+  margin-top: clamp(1.15rem, 1.8vw, 1.8rem);
+  font-size: clamp(1rem, 1.18vw, 1.2rem);
+  line-height: 1.52;
+  color: #34403e;
   text-wrap: pretty;
 }
-.cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.45rem;
-  min-height: 3rem;
-  margin-top: clamp(1.25rem, 1.9vw, 2rem);
-  padding: .7rem 1.2rem;
-  border-radius: 999px;
-  color: #101c1e;
-  background: #f7f8f3;
-  font-size: .92rem;
-  font-weight: 610;
-  transition: background .18s ease;
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1.5rem; margin-top: 1.65rem; }
+.actions a { min-height: 2.9rem; display: inline-flex; align-items: center; gap: .7rem; font-size: .9rem; font-weight: 620; }
+.contact { border-radius: 100px; background: #104fd2; color: #fff; padding: .72rem 1.22rem; }
+.contact:hover { background: #0b3ca8; }
+.work:hover { text-decoration: underline; }
+.work span { color: #154fc9; }
+.scene {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: 83%;
+  display: block;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent 0 19%, #000 40%);
 }
-.cta span { font-size: 1.1rem; }
-.cta:hover { background: #d8e6ff; }
-.cta:focus-visible { outline: 3px solid #9cc6ff; outline-offset: 5px; }
-.film { justify-self: end; }
-@media (min-width: 1001px) {
-  .scene { transform: translateX(3.5%); mask-image: linear-gradient(90deg, transparent, #000 8%); }
+.scene img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+@media (min-width: 1900px) {
+  .scene { right: calc((100vw - 1900px) / 2); width: 1577px; mask-image: linear-gradient(90deg, transparent 19%, #000 40% 94%, transparent); }
 }
-@media (min-width: 1700px) {
-  .inner { min-height: min(88svh, 65rem); }
-  .scene :is(img, video) { object-position: 50% 35%; }
+@media (min-width: 701px) and (max-width: 1050px) {
+  .inner { min-height: clamp(29rem, 50vw, 34rem); padding-block: 2.8rem; }
+  .copy { width: 51%; }
+  .copy h1 { font-size: clamp(3rem, 5.8vw, 4rem); }
+  .intro { max-width: 34ch; }
+  .actions { gap: .2rem 1.05rem; }
+  .scene { mask-image: linear-gradient(90deg, transparent 0 24%, #000 47%); }
 }
-@media (min-width: 661px) and (max-width: 1000px), (min-width: 431px) and (max-width: 660px) and (orientation: landscape) {
-  .inner { min-height: clamp(32.8rem, 65vw, 40rem); grid-template-columns: minmax(0, 1.42fr) minmax(0, .7fr); gap: 1rem; }
-  .copy h1 { font-size: clamp(3.4rem, 6.6vw, 4.8rem); }
-  .scene :is(img, video) { object-position: 62% center; }
-  .scene::after { background: linear-gradient(90deg, rgb(9 15 15 / .78), rgb(9 15 15 / .58) 44%, transparent 70%), linear-gradient(0deg, rgb(5 12 12 / .82), transparent 32%); }
-  .intro { max-width: 35ch; }
-}
-@media (max-width: 660px) and (orientation: portrait), (max-width: 430px) {
-  .inner {
-    display: flex;
-    flex-direction: column;
-    justify-content: end;
-    align-items: stretch;
-    min-height: clamp(41rem, 87svh, 52rem);
-    padding-top: calc(var(--home-nav-height) + clamp(10rem, 37vw, 15rem));
-    padding-bottom: 1.8rem;
+@media (max-width: 700px) {
+  .inner { min-height: auto; padding-top: clamp(2.25rem, 7vw, 3.3rem); padding-bottom: .75rem; }
+  .copy { width: 100%; }
+  .discipline { font-size: .64rem; }
+  .copy h1 { max-width: 15ch; font-size: clamp(2.9rem, 9.7vw, 4.1rem); margin-top: .9rem; }
+  .intro { margin-top: 1.1rem; font-size: 1rem; max-width: 40ch; line-height: 1.44; }
+  .actions { gap: .2rem 1.1rem; margin-top: 1.05rem; }
+  .actions a { font-size: .86rem; gap: .5rem; }
+  .scene {
+    position: relative;
+    width: 100%;
+    height: clamp(10.5rem, 48vw, 19rem);
+    mask-image: linear-gradient(180deg, transparent, #000 7%);
   }
-  .scene { bottom: auto; height: min(100%, calc(43vw + 25rem)); }
-  .scene :is(img, video) { object-position: 50% 12%; }
-  .scene::after { background: linear-gradient(180deg, rgb(8 14 14 / .1) 5%, transparent 22%, rgb(10 16 15 / .35) 43%, rgb(10 16 15 / .94) 75%, var(--studio-night) 97%); }
-  .discipline { font-size: .61rem; letter-spacing: .085em; }
-  .discipline::before { width: 1.25rem; }
-  .copy h1 { max-width: 15ch; font-size: clamp(2.96rem, 10.65vw, 4.3rem); line-height: .99; margin-top: .8rem; }
-  .intro { margin-top: .95rem; max-width: 38ch; font-size: .97rem; line-height: 1.43; color: #eef0eb; }
-  .cta { min-height: 2.8rem; font-size: .86rem; gap: 1rem; margin-top: 1.1rem; }
-  .film { align-self: start; margin-top: 1.35rem; }
+  .scene img { object-position: 50% 40%; }
 }
-@media (max-width: 360px) {
-  .inner { padding-bottom: 1.4rem; }
-  .copy h1 { font-size: 2.7rem; }
+@media (max-width: 365px) {
+  .actions { column-gap: .8rem; }
+  .actions a { font-size: .8rem; }
+  .contact { padding-inline: .95rem; }
+  .copy h1 { font-size: 2.62rem; }
 }
-@media (min-width: 431px) and (max-height: 560px) and (orientation: landscape) {
-  .inner { min-height: max(22rem, 92svh); padding-top: calc(var(--home-nav-height) + 1.2rem); padding-bottom: 1.65rem; }
-  .discipline { font-size: .63rem; }
-  .copy h1 { font-size: clamp(2.4rem, 5vw, 4.6rem); max-width: 18ch; margin-top: .65rem; }
-  .intro { font-size: .91rem; margin-top: .7rem; }
-  .cta { min-height: 2.75rem; margin-top: 1rem; }
+
+@media (min-width: 540px) and (max-width: 700px) and (max-height: 460px) and (orientation: landscape) {
+  .inner { min-height: 20.5rem; padding-block: 1.4rem; }
+  .copy { width: 56%; }
+  .copy h1 { font-size: clamp(2rem, 6vw, 2.6rem); }
+  .intro { font-size: .88rem; margin-top: .7rem; }
+  .actions { margin-top: .7rem; gap: .2rem .85rem; }
+  .actions a { font-size: .78rem; }
+  .contact { padding-inline: .85rem; }
+  .scene { position: absolute; width: 71%; height: 100%; mask-image: linear-gradient(90deg, transparent 20%, #000 48%); }
+  .scene img { object-position: 73% center; }
 }

@@ -13,9 +13,10 @@
     "cta": "Hablemos"
   },
   "Hero": {
-    "title": "Un equipo de ingeniería dentro de tu empresa.",
-    "subtitle": "Diseñamos software e IA con la gente que conoce tu negocio. Construimos la infraestructura y nos quedamos a operarla con tu equipo.",
-    "cta": "Hablemos de tu proyecto"
+    "title": "Un equipo de <em>ingeniería</em> dentro de tu empresa.",
+    "subtitle": "Nos sentamos con tu gente para entender cómo trabaja. Juntos diseñamos software e IA, probamos la primera versión y operamos la infraestructura que la sostiene.",
+    "cta": "Contanos tu idea",
+    "work": "Ver proyectos"
   },
   "Problem": {
     "label": "Dónde la IA gana su lugar",
