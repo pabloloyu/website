@@ -16,7 +16,9 @@
     "title": "An <em>engineering</em> team inside your business.",
     "subtitle": "We sit down with your people to understand their work. Together we design software and AI, test a first version and run the infrastructure behind it.",
     "cta": "Tell us your idea",
-    "work": "Explore our work"
+    "work": "Explore our work",
+    "pauseFilm": "Pause the hero animation",
+    "playFilm": "Play the hero animation"
   },
   "Problem": {
     "label": "Where AI earns its place",

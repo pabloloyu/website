@@ -55,7 +55,8 @@
   pointer-events: none;
   mask-image: linear-gradient(90deg, transparent 0 19%, #000 40%);
 }
-.scene img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+.scene picture { display: block; height: 100%; }
+.scene img, .scene video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
 @media (min-width: 1900px) {
   .scene { right: calc((100vw - 1900px) / 2); width: 1577px; mask-image: linear-gradient(90deg, transparent 19%, #000 40% 94%, transparent); }
 }
@@ -81,7 +82,7 @@
     height: clamp(10.5rem, 48vw, 19rem);
     mask-image: linear-gradient(180deg, transparent, #000 7%);
   }
-  .scene img { object-position: 50% 40%; }
+  .scene img, .scene video { object-position: 50% 40%; }
 }
 @media (max-width: 365px) {
   .actions { column-gap: .8rem; }
@@ -99,5 +100,32 @@
   .actions a { font-size: .78rem; }
   .contact { padding-inline: .85rem; }
   .scene { position: absolute; width: 71%; height: 100%; mask-image: linear-gradient(90deg, transparent 20%, #000 48%); }
-  .scene img { object-position: 73% center; }
+  .scene img, .scene video { object-position: 73% center; }
 }
+
+.film {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.film[data-ready="true"] { opacity: 1; }
+.filmControl {
+  position: absolute;
+  right: max(1rem, calc((100vw - 90rem) / 2 + 1.25rem));
+  bottom: 1rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-content: center;
+  padding: 0;
+  border: 1px solid #29363866;
+  border-radius: 50%;
+  background: #fff7ebf2;
+  color: #172729;
+  cursor: pointer;
+}
+.filmControl:hover { background: #fff; }
+.filmControl:focus-visible { outline: 3px solid #154fc9; outline-offset: 2px; }
+.filmControl span { width: 0; height: 0; margin-left: 2px; border: solid transparent; border-width: .37rem 0 .37rem .57rem; border-left-color: currentColor; }
+.filmControl span[data-playing="true"] { width: .55rem; height: .68rem; margin: 0; border: 0; border-inline: 3px solid currentColor; }
+@media (prefers-reduced-motion: reduce) { .film, .filmControl { display: none; } }

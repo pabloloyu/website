@@ -16,7 +16,9 @@
     "title": "Un equipo de <em>ingeniería</em> dentro de tu empresa.",
     "subtitle": "Nos sentamos con tu gente para entender cómo trabaja. Juntos diseñamos software e IA, probamos la primera versión y operamos la infraestructura que la sostiene.",
     "cta": "Contanos tu idea",
-    "work": "Ver proyectos"
+    "work": "Ver proyectos",
+    "pauseFilm": "Pausar la animación de portada",
+    "playFilm": "Reproducir la animación de portada"
   },
   "Problem": {
     "label": "Dónde la IA gana su lugar",
