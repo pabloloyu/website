@@ -4,6 +4,7 @@
     "description": "We join your team to understand the business, build digital products, connect your systems and run the infrastructure they depend on."
   },
   "Navbar": {
+    "industries": "Industries",
     "services": "What we build",
     "howWeWork": "How we work",
     "clients": "Clients",
@@ -16,9 +17,15 @@
     "title": "An <em>engineering</em> team inside your business.",
     "subtitle": "We sit down with your people to understand their work. Together we design software and AI, test a first version and run the infrastructure behind it.",
     "cta": "Tell us your idea",
-    "work": "Explore our work",
-    "pauseFilm": "Pause the hero animation",
-    "playFilm": "Play the hero animation"
+    "work": "Explore our work"
+  },
+  "Industries": {
+    "title": "Industries we serve",
+    "intro": "We work alongside your team where the work happens. We reverse engineer your processes and connect the systems you already use with custom platforms and AI.",
+    "back": "All industries",
+    "workflow": "How we work alongside your team",
+    "exampleData": "Sample interface with fictional data",
+    "cta": "Schedule a conversation"
   },
   "Problem": {
     "label": "Where AI earns its place",
@@ -174,6 +181,18 @@
         "what": "Scuticchio is a Buenos Aires production company specializing in sound, lighting, video and streaming.",
         "did": "We replaced its operations system and migrated the records for over 9,500 events. The team prepares bilingual quotes and scans QR codes to identify individual pieces of equipment.",
         "subject": "Event operations"
+      },
+      "ieb": {
+        "sector": "Financial services",
+        "what": "Grupo IEB is an Argentine holding company with businesses in finance, technology, real estate and construction.",
+        "did": "We built internal platforms and management tools for teams across the group.",
+        "subject": "Internal platforms"
+      },
+      "iebc": {
+        "sector": "Construction and infrastructure",
+        "what": "IEB Construcciones delivers infrastructure and building projects in Argentina.",
+        "did": "We built a platform that brings together the information teams use to track work on site.",
+        "subject": "Construction project management"
       },
       "legalwise": {
         "sector": "Legal education",

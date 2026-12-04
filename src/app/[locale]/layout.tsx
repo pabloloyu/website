@@ -73,7 +73,7 @@ export default async function LocaleLayout({
   }
 
   setRequestLocale(locale);
-  const { Navbar: navMessages, Clients: clientMessages } = await getMessages();
+  const { Navbar: navMessages } = await getMessages();
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -101,7 +101,7 @@ export default async function LocaleLayout({
       </head>
       <body className="min-h-screen flex flex-col bg-bg-primary text-text-primary">
         <a className="skip-link" href="#main-content">{locale === "es" ? "Saltar al contenido" : "Skip to content"}</a>
-        <NextIntlClientProvider messages={{ Navbar: navMessages, Clients: clientMessages }}>
+        <NextIntlClientProvider messages={{ Navbar: navMessages }}>
           <Navbar />
           {children}
           <Footer />

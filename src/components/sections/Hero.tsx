@@ -1,7 +1,6 @@
 import { getImageProps } from "next/image";
 import { getTranslations } from "next-intl/server";
 import { CALENDLY_URL } from "@/lib/constants";
-import WorktableMotion from "./WorktableMotion";
 import ClientMarquee from "./ClientMarquee";
 import styles from "./Hero.module.css";
 
@@ -29,14 +28,10 @@ export default async function Hero() {
             </div>
           </div>
         </div>
-        <WorktableMotion pauseLabel={t("pauseFilm")} playLabel={t("playFilm")}>
-          <picture>
-            <source media="(prefers-reduced-motion: no-preference) and (max-width: 700px)" srcSet="/media/worktable/studio-mobile.webp" />
-            <source media="(prefers-reduced-motion: no-preference)" srcSet="/media/worktable/studio-wide.webp" />
-            <source media="(max-width: 700px)" srcSet={mobile.srcSet} sizes={mobile.sizes} width={1002} height={668} />
-            <img {...desktop} alt="" />
-          </picture>
-        </WorktableMotion>
+        <picture className={styles.scene}>
+          <source media="(max-width: 700px)" srcSet={mobile.srcSet} sizes={mobile.sizes} width={1002} height={668} />
+          <img {...desktop} alt="" />
+        </picture>
       </section>
       <ClientMarquee />
     </>

@@ -92,7 +92,7 @@ button { cursor: pointer; }
 .studio-footer__group i { margin-left: auto; }
 .studio-footer__base { padding-block: 1.25rem; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #37435a; color: #bdc7da; font-size: .73rem; }
 
-@media (max-width: 860px) {
+@media (max-width: 1000px) {
   .studio-nav__row { min-height: 4.1rem; justify-content: space-between; }
   .studio-menu-button { display: flex; align-items: center; gap: .55rem; background: none; border: 0; color: #152445; padding: .7rem 0 .7rem .8rem; font-size: .88rem; font-weight: 580; }
   .studio-menu-button span { color: var(--signal); font-size: 1.1rem; }
@@ -100,6 +100,8 @@ button { cursor: pointer; }
   .studio-nav__links[data-open="true"] { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; }
   .studio-nav__sections { display: grid; gap: 0; flex: 0 0 100%; justify-content: stretch; }
   .studio-nav__sections a { padding: .7rem 0; border-bottom: 1px solid var(--line); font-size: 1.04rem; }
+}
+@media (max-width: 860px) {
   .studio-footer__main { grid-template-columns: 1fr 1fr; }
   .studio-footer__main > div:first-child { grid-column: 1 / -1; }
 }

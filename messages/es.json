@@ -5,6 +5,7 @@
   },
   "Navbar": {
     "services": "Qué construimos",
+    "industries": "Industrias",
     "howWeWork": "Cómo trabajamos",
     "clients": "Clientes",
     "navigation": "Navegación principal",
@@ -16,9 +17,15 @@
     "title": "Un equipo de <em>ingeniería</em> dentro de tu empresa.",
     "subtitle": "Nos sentamos con tu gente para entender cómo trabaja. Juntos diseñamos software e IA, probamos la primera versión y operamos la infraestructura que la sostiene.",
     "cta": "Contanos tu idea",
-    "work": "Ver proyectos",
-    "pauseFilm": "Pausar la animación de portada",
-    "playFilm": "Reproducir la animación de portada"
+    "work": "Ver proyectos"
+  },
+  "Industries": {
+    "title": "Industrias que atendemos",
+    "intro": "Trabajamos con tu equipo donde ocurre la operación. Aplicamos ingeniería inversa a tus procesos y conectamos los sistemas que ya usás con plataformas a medida e IA.",
+    "back": "Todas las industrias",
+    "workflow": "Cómo trabajamos en tu operación",
+    "exampleData": "Interfaz ilustrativa con datos ficticios",
+    "cta": "Agendá una conversación"
   },
   "Problem": {
     "label": "Dónde la IA gana su lugar",
@@ -174,6 +181,18 @@
         "what": "Productora de sonido, iluminación, video y streaming de Buenos Aires.",
         "did": "Reemplazamos su sistema de gestión y migramos el historial de más de 9.500 eventos. El equipo prepara presupuestos bilingües y usa códigos QR para identificar cada pieza de su inventario.",
         "subject": "Gestión de eventos"
+      },
+      "ieb": {
+        "sector": "Servicios financieros",
+        "what": "Grupo IEB es un holding argentino con empresas en finanzas, tecnología, real estate y construcción.",
+        "did": "Desarrollamos plataformas internas y herramientas de gestión para equipos del grupo.",
+        "subject": "Plataformas internas"
+      },
+      "iebc": {
+        "sector": "Construcción e infraestructura",
+        "what": "IEB Construcciones desarrolla obras de infraestructura y edificación en Argentina.",
+        "did": "Desarrollamos una plataforma para reunir la información que los equipos usan en el seguimiento de obra.",
+        "subject": "Gestión de obra"
       },
       "legalwise": {
         "sector": "Formación jurídica",

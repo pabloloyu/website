@@ -17,6 +17,8 @@ export const COUNTRY_ORDER: CountryCode[] = ["ar", "au", "es", "us", "mx"];
 export const CLIENTS: Client[] = [
   { key: "sequra", mark: "seQura", logo: "/client-marks/sequra.svg", country: "es", city: "barcelona", url: "https://sequra.com" },
   { key: "scuticchio", mark: "Scuticchio Convention Support", logo: "/client-marks/scuticchio.webp", darkTile: true, country: "ar", city: "buenos-aires", url: "https://scuticchio.com.ar" },
+  { key: "ieb", mark: "Grupo IEB", logo: "/client-marks/grupo-ieb.svg", country: "ar", city: "buenos-aires", url: "https://grupoieb.com.ar" },
+  { key: "iebc", mark: "IEB Construcciones", logo: "/client-marks/ieb-construcciones.webp", country: "ar", city: "buenos-aires", url: "https://iebc.com.ar" },
   { key: "legalwise", mark: "Legalwise Seminars", logo: "/client-marks/legalwise.svg", darkTile: true, country: "au", city: "sydney", url: "https://legalwiseseminars.com.au" },
   { key: "alveo", mark: "Alveo Trafiplastic", logo: "/client-marks/alveo.svg", country: "mx", city: "cdmx", url: "https://alveo.mx" },
   { key: "seeds", mark: "Seeds", logo: "/client-marks/seeds.svg", country: "ar", city: "buenos-aires", url: "https://www.weareseeds.com" },

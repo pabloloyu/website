@@ -4,6 +4,7 @@ export const CALENDLY_URL = "https://calendly.com/hola-nocoda/30min";
 export const LEARN_URL = "https://learn.nocoda.ai";
 export const TV_URL = "https://nocoda.tv";
 export const DATA_CENTERS_PATH = "/datacenters";
+export const INDUSTRIES_PATH = "/industrias";
 
 export const SOCIAL_LINKS = {
   linkedin: "https://linkedin.com/company/nocoda",
@@ -12,6 +13,7 @@ export const SOCIAL_LINKS = {
 
 export const NAV_SECTIONS = [
   { id: "servicios", labelKey: "services" },
+  { id: "industrias", labelKey: "industries" },
   { id: "clientes", labelKey: "clients" },
   { id: "como-trabajamos", labelKey: "howWeWork" },
 ] as const;

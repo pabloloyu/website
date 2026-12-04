@@ -1,0 +1,177 @@
+.hero {
+  background: radial-gradient(ellipse at top right, #e5eeff, transparent 65%), #f5f8fd;
+  border-bottom: 1px solid var(--line);
+}
+
+.heroInner {
+  padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(4rem, 8vw, 8rem);
+}
+
+.heroInner > :first-child {
+  margin-bottom: clamp(1.5rem, 4vw, 4rem);
+}
+
+.heroInner h1 {
+  max-width: 21ch;
+  margin-block: .9rem 1.25rem;
+  font-size: clamp(2.65rem, 6.5vw, 6.25rem);
+  font-weight: 625;
+  letter-spacing: -.065em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.description {
+  max-width: 54ch;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.6;
+}
+
+.hero .description,
+.steps dd {
+  color: var(--muted);
+}
+
+.hero a:last-child {
+  margin-top: 1.6rem;
+}
+
+.workflow,
+.exampleInner {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: clamp(1.5rem, 6vw, 7rem);
+  padding-block: clamp(3.75rem, 7vw, 7rem);
+}
+
+.workflow h2,
+.example h2 {
+  font-size: clamp(2.25rem, 4.4vw, 4.5rem);
+  font-weight: 620;
+  letter-spacing: -.06em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.steps {
+  margin: 0;
+}
+
+.steps > div {
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.steps > div:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.steps dt {
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  font-weight: 620;
+  letter-spacing: -.025em;
+}
+
+.steps dd {
+  max-width: 56ch;
+  margin: .4rem 0 0;
+  line-height: 1.6;
+}
+
+.example {
+  background: #11182e;
+  color: #f3f6ff;
+}
+
+.exampleInner {
+  align-items: center;
+}
+
+.exampleInner :global(.studio-eyebrow) {
+  color: #acccff;
+}
+
+.exampleInner :focus-visible {
+  outline-color: #9fc5ff;
+}
+
+.example h2 {
+  margin-block: .7rem 1rem;
+}
+
+.example .description {
+  color: #cdd8ef;
+}
+
+.preview {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #dce5f5;
+  border-radius: 1rem;
+  background: #fff;
+  color: var(--ink);
+}
+
+.preview figcaption {
+  border-bottom: 1px solid #e0e9fa;
+  background: #eaf1ff;
+  color: #254585;
+  font-size: .78rem;
+  font-weight: 630;
+}
+
+.preview table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.preview caption,
+.preview figcaption {
+  padding: .8rem clamp(.85rem, 2vw, 1.45rem);
+  text-align: start;
+}
+
+.preview caption {
+  font-size: clamp(1.15rem, 2.15vw, 1.5rem);
+  font-weight: 640;
+  letter-spacing: -.035em;
+}
+
+.preview th,
+.preview td {
+  padding: .65rem .55rem;
+  border-top: 1px solid #e0e9fa;
+  font-size: clamp(.76rem, 1.2vw, .9rem);
+  line-height: 1.4;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.preview thead {
+  background: #f4f7fe;
+  color: #364b72;
+}
+
+.preview thead th:last-child {
+  width: 33%;
+}
+
+.preview tr > :first-child {
+  padding-inline-start: clamp(.85rem, 2vw, 1.45rem);
+}
+
+.preview tr > :last-child {
+  padding-inline-end: clamp(.85rem, 2vw, 1.45rem);
+}
+
+.preview tbody th {
+  font-weight: 580;
+}
+
+@media (max-width: 760px) {
+  .workflow,
+  .exampleInner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { DATA_CENTERS_PATH, SITE_URL } from "@/lib/constants";
+import { DATA_CENTERS_PATH, INDUSTRIES_PATH, SITE_URL } from "@/lib/constants";
+import { industrySlugs } from "@/lib/industries";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -39,5 +40,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     },
+    ...industrySlugs.flatMap((slug) => {
+      const path = `${INDUSTRIES_PATH}/${slug}`;
+      const languages = { es: `${SITE_URL}/es${path}`, en: `${SITE_URL}/en${path}` };
+
+      return Object.values(languages).map((url) => ({ url, alternates: { languages } }));
+    }),
   ];
 }
