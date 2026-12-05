@@ -14,10 +14,10 @@
     "cta": "Let’s talk"
   },
   "Hero": {
-    "title": "An <em>engineering</em> team inside your business.",
-    "subtitle": "We sit down with your people to understand their work. Together we design software and AI, test a first version and run the infrastructure behind it.",
-    "cta": "Tell us your idea",
-    "work": "Explore our work"
+    "title": "Software and AI <em>for real work.</em>",
+    "subtitle": "We work alongside your team in day-to-day operations. We connect your systems, automate tasks and build custom software.",
+    "cta": "Talk about your operations",
+    "work": "Explore industries"
   },
   "Industries": {
     "title": "Industries we serve",
