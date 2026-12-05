@@ -1,141 +1,163 @@
 .section {
-  padding-block: clamp(4rem, 7vw, 7.5rem);
-  border-top: 1px solid var(--line);
-  background: #edf2fa;
+  --display-ink: #162039;
+  --copy-ink: #40506a;
+  padding-block: clamp(3.85rem, 7vw, 7.5rem);
+  background:
+    radial-gradient(ellipse at 72% 0%, #eaf1fb 0%, transparent 62%),
+    #f7f6f2;
+  color: var(--display-ink);
 }
 
 .heading {
   display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  gap: clamp(1.25rem, 5vw, 5rem);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
   align-items: end;
-  margin-bottom: clamp(1.75rem, 4vw, 3.5rem);
+  gap: clamp(1.25rem, 6.5vw, 7rem);
+  margin-block-end: clamp(1.8rem, 4.15vw, 4rem);
 }
 
 .heading h2 {
-  font-size: clamp(2.7rem, 5vw, 5.25rem);
+  max-width: 13ch;
+  margin-inline-start: -.038em;
+  font-size: clamp(3.05rem, 6.3vw, 6.55rem);
   font-weight: 625;
-  line-height: 1.02;
-  letter-spacing: -.065em;
+  line-height: .94;
+  letter-spacing: -.078em;
   text-wrap: balance;
 }
 
 .heading p {
-  max-width: 39ch;
-  color: var(--muted);
-  font-size: clamp(1rem, 1.25vw, 1.15rem);
-  line-height: 1.6;
+  max-width: 34ch;
+  padding-block-end: .17em;
+  color: var(--copy-ink);
+  font-size: clamp(1rem, 1.37vw, 1.24rem);
+  line-height: 1.53;
+  letter-spacing: -.015em;
+  text-wrap: pretty;
 }
 
-.grid {
+.index {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(.95rem, 1.7vw, 1.6rem);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.45rem, .8vw, .8rem);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.grid > li {
-  min-width: 0;
-}
+.index li { min-width: 0; }
 
-.card {
+.cover {
+  --cover-padding: clamp(1rem, 1.65vw, 1.55rem);
+  position: relative;
   display: grid;
   height: 100%;
-  grid-template-rows: auto 1fr;
-  border: 1px solid #d1dcec;
-  border-radius: .9rem;
-  background: #fff;
-  box-shadow: 0 10px 22px -18px #243d68a3;
-}
-
-.card:is(:hover, :focus-visible) {
-  border-color: #8eabe5;
-}
-
-.media {
-  position: relative;
-  display: block;
-  height: clamp(11rem, 19vw, 18.25rem);
+  min-height: 27rem;
+  aspect-ratio: .73;
+  align-items: end;
+  isolation: isolate;
   overflow: hidden;
-  border-radius: calc(.9rem - 1px) calc(.9rem - 1px) 0 0;
-  background: #dbe4ef;
+  padding: var(--cover-padding);
+  border-radius: .32rem;
+  background: #0c1c30;
+  color: #f5f7ff;
+}
+
+.cover::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(153deg, #0c183c45, transparent 53%);
+  content: "";
 }
 
 .image {
+  z-index: -2;
   object-fit: cover;
+  object-position: center 40%;
 }
 
-.grid > li[data-industry="construccion"] .image { object-position: center 43%; }
-.grid > li[data-industry="alimentos"] .image { object-position: center 28%; }
-
-.body {
-  display: grid;
-  align-content: start;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: .48rem clamp(.75rem, 1.5vw, 1.5rem);
-  padding: clamp(1.1rem, 2.15vw, 2rem);
+.caption {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
 }
 
-.body h3 {
-  font-size: clamp(1.45rem, 2.3vw, 2.1rem);
-  font-weight: 620;
-  letter-spacing: -.05em;
-  line-height: 1.13;
+.caption::before {
+  position: absolute;
+  z-index: -1;
+  inset: -5rem calc(var(--cover-padding) * -1) calc(var(--cover-padding) * -1);
+  background: linear-gradient(to bottom, transparent, #081120e8 5rem, #071020 100%);
+  content: "";
 }
 
-.body p {
-  grid-column: 1;
-  max-width: 42ch;
-  color: var(--muted);
-  line-height: 1.5;
+.caption h3 {
+  font-size: clamp(1.55rem, 2.28vw, 2.35rem);
+  font-weight: 630;
+  line-height: 1.025;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+.caption p {
+  max-width: 34ch;
+  margin-block-start: .6rem;
+  color: #d4def3;
+  font-size: clamp(.875rem, 1.05vw, .98rem);
+  line-height: 1.46;
   text-wrap: pretty;
 }
 
 .arrow {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  align-self: start;
+  position: absolute;
+  inset: var(--cover-padding) var(--cover-padding) auto auto;
   display: grid;
-  place-items: center;
-  width: clamp(2.25rem, 3.4vw, 3.15rem);
+  width: clamp(2.45rem, 3.15vw, 3rem);
   aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #c4dcff94;
   border-radius: 50%;
-  background: #edf3ff;
-  color: #1154dd;
-  font-size: 1.15rem;
-}
-
-.card:is(:hover, :focus-visible) .arrow {
-  background: #1154dd;
+  background: #101d38ba;
   color: #fff;
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  line-height: 1;
 }
 
-@media (min-width: 1001px) {
-  .grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
+.cover:is(:hover, :focus-visible) .arrow {
+  border-color: #d1e7ff;
+  background: #cefbff;
+  color: #10234a;
+}
 
-  .grid > li { grid-column: span 5; }
-  .grid > li[data-wide] { grid-column: span 7; }
-  .grid > li[data-industry="fintech"] .image { object-position: center 40%; }
-  .media { height: clamp(14.75rem, 22vw, 20.25rem); }
+.cover:is(:hover, :focus-visible) h3 { color: #d7f5ff; }
+
+.cover:focus-visible {
+  z-index: 1;
+  outline: 3px solid #1857d3;
+  outline-offset: 3px;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .image { transition: transform .22s ease-out; }
-  .card:hover .image { transform: scale(1.025); }
+  .image { transition: transform .42s cubic-bezier(.22, 1, .36, 1); }
+  .arrow { transition: color .18s ease-out, background-color .18s ease-out, border-color .18s ease-out; }
+  .cover:hover .image { transform: scale(1.045); }
 }
 
-@media (max-width: 680px) {
-  .heading,
-  .grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
+@media (min-width: 1061px) {
+  .caption h3 { min-height: 2.05em; }
+  .caption p { min-height: 4.38em; }
+}
 
-  .media {
-    height: auto;
-    aspect-ratio: 1.65;
-  }
+@media (max-width: 1060px) {
+  .index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cover { min-height: 20.5rem; aspect-ratio: 1.05; }
+  .caption h3 { font-size: clamp(1.65rem, 3vw, 2.1rem); }
+}
+
+@media (max-width: 630px) {
+  .heading { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+  .heading h2 { font-size: clamp(2.85rem, 10.45vw, 4.05rem); }
+  .index { grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+  .cover { min-height: clamp(19.5rem, 87vw, 29.5rem); aspect-ratio: auto; }
+  .caption h3 { font-size: clamp(1.7rem, 6.15vw, 2.35rem); }
 }

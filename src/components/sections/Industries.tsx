@@ -16,30 +16,28 @@ export default async function Industries({ locale }: { locale: string }) {
           <h2 id="industries-title">{t("title")}</h2>
           <p>{t("intro")}</p>
         </header>
-        <ul className={styles.grid}>
+        <ul className={styles.index} role="list">
           {industrySlugs.map((slug) => {
             const { name, summary } = industries[slug];
-            const wide = slug === "fintech" || slug === "alimentos";
-            const sizes = wide
-              ? "(max-width: 680px) 90vw, (max-width: 1000px) 45vw, (max-width: 1504px) 52vw, 48rem"
-              : "(max-width: 680px) 90vw, (max-width: 1000px) 45vw, (max-width: 1504px) 37vw, 34rem";
 
             return (
-              <li key={slug} data-industry={slug} data-wide={wide || undefined}>
-                <Link href={`${INDUSTRIES_PATH}/${slug}`} className={styles.card}>
-                  <span className={styles.media}>
-                    <Image
-                      alt=""
-                      src={`/images/industries/${slug}.webp`}
-                      fill
-                      sizes={sizes}
-                      className={styles.image}
-                    />
-                  </span>
-                  <div className={styles.body}>
+              <li key={slug}>
+                <Link
+                  href={`${INDUSTRIES_PATH}/${slug}`}
+                  className={styles.cover}
+                  data-industry={slug}
+                >
+                  <Image
+                    alt=""
+                    src={`/images/industry-covers/${slug}.webp`}
+                    fill
+                    sizes="(max-width: 630px) 90vw, (max-width: 1060px) 45vw, (max-width: 1504px) 23vw, 21rem"
+                    className={styles.image}
+                  />
+                  <span className={styles.arrow} aria-hidden="true">↗</span>
+                  <div className={styles.caption}>
                     <h3>{name}</h3>
                     <p>{summary}</p>
-                    <span className={styles.arrow} aria-hidden="true">↗</span>
                   </div>
                 </Link>
               </li>
