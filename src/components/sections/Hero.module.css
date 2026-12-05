@@ -1,6 +1,16 @@
+.entry {
+  --art-width: min(72vw, 73rem);
+  --art-right: max(-4.75rem, calc((100vw - 110rem) / 2));
+  --landing-x: calc(100% - var(--art-right) - var(--art-width) * .45);
+  --landing-y: 48%;
+  --nav-height: calc(4.65rem + 1px);
+  --entry-scale: .65;
+  --entry-duration: 1.58s;
+  position: relative;
+}
+
 .hero {
   position: relative;
-  isolation: isolate;
   overflow: clip;
   background:
     radial-gradient(ellipse at 101% 62%, #102d77 0%, transparent 51%),
@@ -10,7 +20,7 @@
 
 .inner {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: grid;
   align-items: center;
   min-height: clamp(35rem, 78svh, 52rem);
@@ -78,8 +88,8 @@
 
 .art {
   position: absolute;
-  inset: 0 max(-4.75rem, calc((100vw - 110rem) / 2)) 0 auto;
-  width: min(72vw, 73rem);
+  inset: 0 var(--art-right) 0 auto;
+  width: var(--art-width);
   pointer-events: none;
   mask-image: linear-gradient(90deg, transparent, #000 23%);
 }
@@ -102,10 +112,37 @@
   mask-image: radial-gradient(ellipse at 63% 51%, #000 2%, transparent 63%);
 }
 
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow-x: clip;
+  pointer-events: none;
+}
+
+.cover {
+  position: fixed;
+  inset: 0;
+  display: none;
+  background:
+    radial-gradient(ellipse at 65% 44%, #1e57e2 0%, transparent 62%),
+    linear-gradient(143deg, #102971, #092369 65%, #0a1944 100%);
+}
+
+.cover::before {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(148deg, #a4c5ff23 0 1px, transparent 1px 45px),
+    repeating-linear-gradient(56deg, #a4c5ff19 0 1px, transparent 1px 66px);
+  mask-image: radial-gradient(ellipse at 55% 50%, #000, transparent 75%);
+  content: "";
+}
+
 .sculpture {
   position: absolute;
-  top: 48%;
-  left: 55%;
+  top: var(--landing-y);
+  left: var(--landing-x);
   width: min(52.5vw, 54rem);
   aspect-ratio: 1.33;
   transform: translate(-50%, -50%) rotate(-4deg);
@@ -119,8 +156,8 @@
 
 .ribbon[data-ribbon="inlet"] {
   --shape: polygon(9% 47%, 50% 15%, 50% 31%, 26% 49.7%, 26% 81%, 9% 94%);
-  --entry: translate(-16%, 14%) rotate(-9deg);
-  --speed: 1.34s;
+  --entry: translate(-32%, 28%) rotate(-15deg);
+  --speed: .47s;
   --light: #d7eeff;
   --mid: #438bff;
   --deep: #144bde;
@@ -128,8 +165,8 @@
 
 .ribbon[data-ribbon="bridge"] {
   --shape: polygon(31.5% 49%, 74% 15.7%, 74% 33.2%, 49.5% 52.4%, 49.5% 85.5%, 31.5% 99.6%);
-  --entry: translate(5%, -24%) rotate(10deg);
-  --speed: 1.53s;
+  --entry: translate(2%, -45%) rotate(17deg);
+  --speed: .52s;
   --light: #e6f3ff;
   --mid: #528bff;
   --deep: #1943cb;
@@ -137,8 +174,8 @@
 
 .ribbon[data-ribbon="outlet"] {
   --shape: polygon(55% 53.4%, 94% 23%, 94% 40.5%, 74.5% 55.7%, 74.5% 65.9%, 94% 50.7%, 94% 68.3%, 55% 98.8%);
-  --entry: translate(18%, 9%) rotate(-14deg);
-  --speed: 1.69s;
+  --entry: translate(35%, 18%) rotate(-19deg);
+  --speed: .55s;
   --light: #dcecfe;
   --mid: #427eff;
   --deep: #082cae;
@@ -186,7 +223,6 @@
 .streams i {
   --ray-width: 78%;
   --ray-opacity: .65;
-  --ray-start: -18%;
   position: absolute;
   top: var(--ray-top);
   left: var(--ray-left);
@@ -213,26 +249,98 @@
 
 .streams i:nth-child(1) { --ray-top: 46%; --ray-left: 26%; --ray-width: 62%; --ray-opacity: .59; }
 .streams i:nth-child(2) { --ray-top: 59%; --ray-left: 7%; --ray-width: 71%; --ray-opacity: .4; }
-.streams i:nth-child(3) { --ray-top: 76%; --ray-left: 2%; --ray-width: 89%; --ray-opacity: .42; --ray-start: 19%; }
-.streams i:nth-child(4) { --ray-top: 86%; --ray-left: 27%; --ray-width: 80%; --ray-opacity: .53; --ray-start: 30%; }
-.streams i:nth-child(5) { --ray-top: 92%; --ray-left: 34%; --ray-width: 70%; --ray-opacity: .38; --ray-start: 32%; }
+.streams i:nth-child(3) { --ray-top: 76%; --ray-left: 2%; --ray-width: 89%; --ray-opacity: .42; }
+.streams i:nth-child(4) { --ray-top: 86%; --ray-left: 27%; --ray-width: 80%; --ray-opacity: .53; }
+.streams i:nth-child(5) { --ray-top: 92%; --ray-left: 34%; --ray-width: 70%; --ray-opacity: .38; }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .stage {
+    animation: lower-stage var(--entry-duration) step-end both;
+  }
+
+  .cover {
+    display: block;
+    animation: retreat var(--entry-duration) cubic-bezier(.46, .13, .22, 1) both;
+  }
+
+  .sculpture {
+    animation: land var(--entry-duration) both;
+  }
+
   .ribbon {
-    animation: assemble var(--speed) cubic-bezier(.14, .76, .17, 1) both;
+    animation: assemble var(--speed) cubic-bezier(.17, .78, .22, 1) both;
   }
 
   .scan {
-    animation: sweep 1.36s cubic-bezier(.32, .13, .46, .94) .57s both;
+    animation: sweep .7s cubic-bezier(.32, .13, .46, .94) .39s both;
   }
 
-  .streams i {
-    animation: route-strike 1.76s cubic-bezier(.18, .72, .21, 1) both;
+  /* Leave the clock running so clearing focus or a hash cannot replay the opening. */
+  body:has(:target, :focus-visible) .stage { z-index: 1 !important; }
+  body:has(:target, :focus-visible) .cover { visibility: hidden !important; }
+
+  body:has(:target, :focus-visible) .sculpture {
+    top: var(--landing-y) !important;
+    left: var(--landing-x) !important;
+    transform: translate(-50%, -50%) rotate(-4deg) !important;
+  }
+
+  body:has(:target, :focus-visible) .ribbon {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  body:has(:target, :focus-visible) .scan { opacity: 0 !important; }
+}
+
+@keyframes lower-stage {
+  0%, 83% { z-index: 90; }
+  84%, 100% { z-index: 1; }
+}
+
+@keyframes retreat {
+  0%, 33% {
+    clip-path: polygon(-5% 0, 130% 0, 130% 100%, -32% 100%);
+    visibility: visible;
+  }
+  79% {
+    clip-path: polygon(127% 0, 150% 0, 150% 100%, 103% 100%);
+    visibility: visible;
+  }
+  80%, 100% {
+    clip-path: polygon(127% 0, 150% 0, 150% 100%, 103% 100%);
+    visibility: hidden;
+  }
+}
+
+@keyframes land {
+  0%, 31% {
+    top: calc(50svh - var(--nav-height));
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-10deg) scale(var(--entry-scale));
+    animation-timing-function: cubic-bezier(.46, .06, .23, 1);
+  }
+  66% {
+    top: calc(var(--landing-y) - 2rem);
+    left: var(--landing-x);
+    transform: translate(-50%, -50%) rotate(-7deg) scale(1.018);
+    animation-timing-function: cubic-bezier(.44, .1, .8, .51);
+  }
+  83% {
+    top: calc(var(--landing-y) + .42rem);
+    left: var(--landing-x);
+    transform: translate(-50%, -50%) rotate(-3.5deg);
+    animation-timing-function: cubic-bezier(.19, .76, .37, 1);
+  }
+  100% {
+    top: var(--landing-y);
+    left: var(--landing-x);
+    transform: translate(-50%, -50%) rotate(-4deg);
   }
 }
 
 @keyframes assemble {
-  from { transform: var(--entry); opacity: .74; }
+  from { transform: var(--entry); opacity: .77; }
   to { transform: none; opacity: 1; }
 }
 
@@ -243,19 +351,29 @@
   100% { background-position: 0% center; opacity: 0; }
 }
 
-@keyframes route-strike {
-  0% { transform: translateX(var(--ray-start)) rotate(-29deg) scaleX(.63); opacity: .1; }
-  24% { opacity: .78; }
-  100% { transform: rotate(-29deg); opacity: var(--ray-opacity); }
-}
-
 @media (max-width: 1050px) {
+  .entry {
+    --landing-x: calc(100% - var(--art-right) - var(--art-width) * .41);
+    --entry-scale: .76;
+  }
   .copy { width: min(63%, 42rem); }
   .copy h1 { font-size: clamp(3.02rem, 6.45vw, 4.8rem); }
-  .sculpture { left: 59%; }
+}
+
+@media (max-width: 1000px) {
+  .entry { --nav-height: calc(4.1rem + 1px); }
 }
 
 @media (max-width: 760px) {
+  .entry {
+    --art-width: 112%;
+    --art-right: -16%;
+    --art-height: clamp(19rem, 81vw, 26rem);
+    --landing-x: 60%;
+    --landing-y: calc(var(--art-height) * .49);
+    --entry-scale: .92;
+  }
+
   .hero {
     background:
       radial-gradient(ellipse at 85% 17%, #142f80, transparent 50%),
@@ -277,15 +395,13 @@
   .contact { padding-inline: .89rem; }
 
   .art {
-    inset: 0 -16% auto auto;
-    width: 112%;
-    height: clamp(19rem, 81vw, 26rem);
+    bottom: auto;
+    height: var(--art-height);
     mask-image: linear-gradient(180deg, #000 45%, #000d 72%, transparent 98%);
   }
 
   .sculpture {
-    top: 49%;
-    left: 50%;
     width: min(85vw, 35rem);
+    mask-image: linear-gradient(180deg, #000 68%, #000e 83%, transparent 100%);
   }
 }
