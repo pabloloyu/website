@@ -209,6 +209,7 @@
   cursor: pointer;
   transition: transform .2s, border-color .2s;
 }
+.card[data-flip-source] { opacity: 0; }
 .brandTile {
   display: grid;
   width: 100%;
@@ -271,14 +272,14 @@
 .more:hover { border-color: #c9d6ff; }
 .more span { color: #b8c9ff; }
 .dialog {
+  --case-max-height: min(85svh, 50rem);
   position: fixed;
   inset: 0;
   margin: auto;
   padding: 0;
   width: min(34rem, calc(100vw - 2rem));
-  max-height: min(85svh, 50rem);
-  overflow: auto;
-  overscroll-behavior: contain;
+  max-height: var(--case-max-height);
+  overflow: visible;
   border: 1px solid #ccd3ef;
   border-radius: 1rem;
   background: white;
@@ -287,6 +288,39 @@
 }
 .dialog::backdrop { background: #050a20bf; }
 :global(html):has(.dialog[open]) { overflow: hidden; }
+.case {
+  max-height: calc(var(--case-max-height) - 2px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: calc(1rem - 1px);
+  background: #fff;
+}
+.flipFront {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  display: none;
+  pointer-events: none;
+  backface-visibility: hidden;
+}
+.dialog[data-case-opening] {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+.dialog[data-case-opening] .flipFront { display: flex; }
+.dialog[data-case-opening] .case {
+  backface-visibility: hidden;
+  box-shadow: 0 2rem 9rem #02051870;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[data-case-opening]::backdrop { animation: case-backdrop .59s ease-out both; }
+  @keyframes case-backdrop {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
 .caseBar {
   position: sticky;
   z-index: 1;

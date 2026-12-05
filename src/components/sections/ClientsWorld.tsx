@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type Ref } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type Ref } from "react";
 import { useTranslations } from "next-intl";
 import { CLIENTS, COUNTRY_ORDER, type Client, type CountryCode } from "@/lib/clients";
 import { CITY_POINTS, MAP_VIEWBOX, type CityKey } from "@/lib/world-map";
@@ -31,10 +31,105 @@ function ClientMark({ client }: { client: Client }) {
   );
 }
 
+function ClientCardFace({ client, summary, summaryId }: { client: Client; summary: string; summaryId?: string }) {
+  return (
+    <>
+      <ClientMark client={client} />
+      <span className={styles.cardFooter}>
+        <span>
+          <strong>{client.mark}</strong>
+          <small id={summaryId}>{summary}</small>
+        </span>
+        <i aria-hidden="true">+</i>
+      </span>
+    </>
+  );
+}
+
 function ClientCard({ client, triggerRef }: { client: Client; triggerRef?: Ref<HTMLButtonElement> }) {
   const t = useTranslations("Clients");
   const dialog = useRef<HTMLDialogElement>(null);
+  const front = useRef<HTMLDivElement>(null);
+  const detail = useRef<HTMLElement>(null);
+  const opener = useRef<HTMLButtonElement>(null);
+  const opening = useRef<(() => void) | null>(null);
   const id = `client-case-${client.key}`;
+  const country = t(`countries.${client.country}`);
+  const subject = t(`cards.${client.key}.subject`);
+  const summary = `${subject} · ${country}`;
+
+  useEffect(() => () => opening.current?.(), []);
+
+  function openCase(event: MouseEvent<HTMLButtonElement>) {
+    const popup = dialog.current;
+    const cardFace = front.current;
+    const caseFace = detail.current;
+    if (!popup || popup.open) return;
+
+    opening.current?.();
+    const source = event.currentTarget;
+    const start = source.getBoundingClientRect();
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    opener.current = source;
+    popup.showModal();
+
+    if (motion.matches || !cardFace || !caseFace || !caseFace.animate || !start.width || !start.height) return;
+
+    const end = caseFace.getBoundingClientRect();
+    if (!end.width || !end.height) return;
+
+    const x = start.left + start.width / 2 - end.left - end.width / 2;
+    const y = start.top + start.height / 2 - end.top - end.height / 2;
+    const middleX = x * .28;
+    const middleY = y * .28;
+    const middleWidth = start.width * .32 + end.width * .68;
+    const middleHeight = start.height * .32 + end.height * .68;
+    const transform = (dx: number, dy: number, width: number, height: number, angle: number) =>
+      `translate(${dx}px, ${dy}px) perspective(1050px) scale(${width}, ${height}) rotateY(${angle}deg)`;
+    const showFront = (dx: number, dy: number, width: number, height: number, angle: number) =>
+      `translate(-50%, -50%) ${transform(dx, dy, width, height, angle)}`;
+    const timing: KeyframeAnimationOptions = { duration: 590, fill: "both" };
+    const ease = "cubic-bezier(.28,.76,.26,1)";
+
+    cardFace.style.width = `${start.width}px`;
+    cardFace.style.height = `${start.height}px`;
+    popup.dataset.caseOpening = "true";
+    source.dataset.flipSource = "true";
+
+    const frontMotion = cardFace.animate([
+      { transform: showFront(x, y, 1, 1, 0), opacity: 1, offset: 0, easing: ease },
+      { transform: showFront(middleX, middleY, middleWidth / start.width, middleHeight / start.height, 90), opacity: 1, offset: .5 },
+      { transform: showFront(middleX, middleY, 1, 1, 90), opacity: 0, offset: .51 },
+      { opacity: 0, offset: 1 },
+    ], timing);
+    const caseMotion = caseFace.animate([
+      { transform: transform(x, y, start.width / end.width, start.height / end.height, -180), opacity: 0, offset: 0 },
+      { transform: transform(middleX, middleY, middleWidth / end.width, middleHeight / end.height, -90), opacity: 0, offset: .5 },
+      { transform: transform(middleX, middleY, middleWidth / end.width, middleHeight / end.height, -88), opacity: 1, offset: .51, easing: ease },
+      { transform: transform(0, 0, 1, 1, 0), opacity: 1, offset: 1 },
+    ], timing);
+
+    const viewport = window.visualViewport;
+    const settle = () => {
+      if (opening.current !== settle) return;
+      opening.current = null;
+      delete source.dataset.flipSource;
+      delete popup.dataset.caseOpening;
+      frontMotion.cancel();
+      caseMotion.cancel();
+      window.removeEventListener("resize", settle);
+      viewport?.removeEventListener("resize", settle);
+      viewport?.removeEventListener("scroll", settle);
+      motion.removeEventListener("change", settle);
+    };
+
+    opening.current = settle;
+    window.addEventListener("resize", settle);
+    viewport?.addEventListener("resize", settle);
+    viewport?.addEventListener("scroll", settle);
+    motion.addEventListener("change", settle);
+    void caseMotion.finished.then(settle, settle);
+  }
 
   return (
     <>
@@ -46,16 +141,9 @@ function ClientCard({ client, triggerRef }: { client: Client; triggerRef?: Ref<H
         aria-controls={id}
         aria-label={t("openCase", { name: client.mark })}
         aria-describedby={`${id}-summary`}
-        onClick={() => dialog.current?.showModal()}
+        onClick={openCase}
       >
-        <ClientMark client={client} />
-        <span className={styles.cardFooter}>
-          <span>
-            <strong>{client.mark}</strong>
-            <small id={`${id}-summary`}>{t(`cards.${client.key}.subject`)} · {t(`countries.${client.country}`)}</small>
-          </span>
-          <i aria-hidden="true">+</i>
-        </span>
+        <ClientCardFace client={client} summary={summary} summaryId={`${id}-summary`} />
       </button>
       <dialog
         ref={dialog}
@@ -63,16 +151,27 @@ function ClientCard({ client, triggerRef }: { client: Client; triggerRef?: Ref<H
         className={styles.dialog}
         aria-labelledby={`${id}-name ${id}-heading`}
         onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }}
+        onCancel={() => opening.current?.()}
+        onKeyDown={(event) => { if (event.key === "Tab") opening.current?.(); }}
+        onClose={() => {
+          if (dialog.current?.open) return;
+          opening.current?.();
+          opener.current?.focus({ preventScroll: true });
+          opener.current = null;
+        }}
       >
-        <article className={styles.case}>
+        <div ref={front} className={`${styles.card} ${styles.flipFront}`} aria-hidden="true" inert>
+          <ClientCardFace client={client} summary={summary} />
+        </div>
+        <article ref={detail} className={styles.case}>
           <div className={styles.caseBar}>
-            <span>{t(`countries.${client.country}`)} · {t(`cards.${client.key}.sector`)}</span>
+            <span>{country} · {t(`cards.${client.key}.sector`)}</span>
             <button type="button" onClick={() => dialog.current?.close()} aria-label={t("closeCase")}>×</button>
           </div>
           <ClientMark client={client} />
           <div className={styles.caseBody}>
             <p id={`${id}-name`} className={styles.caseName}>{client.mark}</p>
-            <h3 id={`${id}-heading`}>{t(`cards.${client.key}.subject`)}</h3>
+            <h3 id={`${id}-heading`}>{subject}</h3>
             <p>{t(`cards.${client.key}.did`)}</p>
             <p className={styles.context}>{t(`cards.${client.key}.what`)}</p>
             <a href={client.url} target="_blank" rel="noopener noreferrer">
