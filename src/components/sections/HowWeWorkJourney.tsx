@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import OrderScene, { orderScenes, type OrderDiagramCopy } from "../visuals/OrderScene";
 import styles from "./HowWeWorkJourney.module.css";
 
 export type JourneyStep = {
@@ -14,21 +14,14 @@ export type JourneyStep = {
 type Props = {
   caseLabel: string;
   caseTitle: string;
+  diagram: OrderDiagramCopy;
   steps: JourneyStep[];
 };
 
-const sceneKinds = ["inbox", "design", "systems", "production"] as const;
 const stickyViewport = "(min-width: 940px) and (min-height: 670px)";
-const imageSizes = "(max-width: 780px) 90vw, (max-width: 939px) 704px, (max-height: 669px) 704px, (max-width: 1504px) 55vw, 760px";
 
-function WorkbenchImage({ scene }: { scene: (typeof sceneKinds)[number] }) {
-  return (
-    <Image src={`/images/method/${scene}.webp`} alt="" fill sizes={imageSizes}
-      loading={scene === "inbox" ? "eager" : "lazy"} className={styles.photo} />
-  );
-}
-
-export default function HowWeWorkJourney({ caseLabel, caseTitle, steps }: Props) {
+export default function HowWeWorkJourney({ caseLabel, caseTitle, diagram, steps }: Props) {
+  const journey = useRef<HTMLDivElement>(null);
   const chapters = useRef<HTMLOListElement>(null);
   const [active, setActive] = useState(0);
 
@@ -60,6 +53,22 @@ export default function HowWeWorkJourney({ caseLabel, caseTitle, steps }: Props)
     };
   }, []);
 
+  useEffect(() => {
+    if (!window.IntersectionObserver) return;
+
+    const frames = journey.current?.querySelectorAll<HTMLElement>("[data-order-frame]");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ intersectionRatio, target }) => {
+        if (intersectionRatio < .28) return;
+        target.setAttribute("data-entered", "true");
+        observer.unobserve(target);
+      });
+    }, { threshold: .28 });
+
+    frames?.forEach((frame) => observer.observe(frame));
+    return () => observer.disconnect();
+  }, []);
+
   const caseHeading = (
     <div className={styles.caseHeading}>
       <span>{caseLabel}</span>
@@ -68,7 +77,7 @@ export default function HowWeWorkJourney({ caseLabel, caseTitle, steps }: Props)
   );
 
   return (
-    <div className={styles.journey}>
+    <div className={styles.journey} ref={journey}>
       <div className={styles.inlineCase}>{caseHeading}</div>
       <div className={styles.stage} aria-hidden="true" data-active-chapter={active + 1}>
         <div className={styles.stageHeader}>
@@ -79,10 +88,10 @@ export default function HowWeWorkJourney({ caseLabel, caseTitle, steps }: Props)
             ))}
           </div>
         </div>
-        <figure className={styles.stageFrame}>
-          {sceneKinds.map((scene, index) => (
+        <figure className={styles.stageFrame} data-order-frame>
+          {orderScenes.map((scene, index) => (
             <div className={styles.stageScene} data-scene={scene} data-active={index === active} key={scene}>
-              <WorkbenchImage scene={scene} />
+              <OrderScene scene={scene} copy={diagram} labels={steps[index].visualItems.map(({ label }) => label)} />
             </div>
           ))}
           <figcaption className={styles.frameCaption}>{steps[active].visualTitle}</figcaption>
@@ -90,12 +99,12 @@ export default function HowWeWorkJourney({ caseLabel, caseTitle, steps }: Props)
       </div>
 
       <ol ref={chapters} className={styles.chapters} role="list">
-        {sceneKinds.map((scene, index) => {
+        {orderScenes.map((scene, index) => {
           const step = steps[index];
           return (
             <li className={styles.chapter} data-active={index === active} key={scene}>
-              <figure className={styles.inlineScene} data-scene={scene}>
-                <WorkbenchImage scene={scene} />
+              <figure className={styles.inlineScene} data-scene={scene} data-order-frame>
+                <OrderScene scene={scene} copy={diagram} labels={step.visualItems.map(({ label }) => label)} />
                 <figcaption className={styles.frameCaption}>{step.visualTitle}</figcaption>
               </figure>
               <div className={styles.story}>

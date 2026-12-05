@@ -1,9 +1,9 @@
 .section {
-  --ink: #1e201f;
-  --body: #424540;
+  --ink: #13203b;
+  --body: #3c4b64;
   --accent: #174fc0;
-  --rule: #d5cfc3;
-  background: #faf7ef;
+  --rule: #cdd8e9;
+  background: #f6f8fc;
   color: var(--ink);
   border-block-end: 1px solid var(--rule);
 }
@@ -90,17 +90,8 @@
 }
 
 .visual {
-  position: relative;
   width: 100%;
-  aspect-ratio: 1.22;
-  overflow: hidden;
-  background: #e9e0d1;
 }
-
-.image { object-fit: cover; }
-.capability[data-layout="opening"] .visual { aspect-ratio: 1.095; }
-.capability[data-layout="closing"] .visual { aspect-ratio: 1.08; }
-.capability:is([data-layout="opening"], [data-layout="closing"]) .image { object-position: center 38%; }
 
 .details {
   min-width: 0;

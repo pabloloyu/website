@@ -260,6 +260,14 @@
     "intro": "Trabajamos dentro de la operación. El mismo equipo que acompaña a la gente en su trabajo diario diseña la primera versión, la pone en producción y vuelve a revisar cómo se usa.",
     "caseLabel": "Ejemplo ilustrativo",
     "caseTitle": "Un pedido que llega por mail",
+    "diagram": {
+      "order": "Pedido",
+      "units": "Unidades",
+      "customer": "Cliente",
+      "original": "Original",
+      "approved": "Aprobado",
+      "recorded": "Registrado"
+    },
     "steps": [
       {
         "title": "Seguimos un caso real.",

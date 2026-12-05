@@ -14,7 +14,12 @@ export default async function HowWeWork() {
           <h2 id="method-title">{t("title")} <em>{t("accent")}</em></h2>
           <p className={styles.lead}>{t("intro")}</p>
         </header>
-        <HowWeWorkJourney caseLabel={t("caseLabel")} caseTitle={t("caseTitle")} steps={steps} />
+        <HowWeWorkJourney
+          caseLabel={t("caseLabel")}
+          caseTitle={t("caseTitle")}
+          diagram={t.raw("diagram")}
+          steps={steps}
+        />
       </div>
     </section>
   );

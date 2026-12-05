@@ -1,5 +1,5 @@
-import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import CapabilityVisual from "@/components/visuals/CapabilityVisual";
 import styles from "./Services.module.css";
 
 const capabilities = [
@@ -12,7 +12,7 @@ const capabilities = [
 type ProjectExample = { anchor?: string; context: string; work: string };
 
 export default async function Services() {
-  const t = await getTranslations("Services");
+  const [t, locale] = await Promise.all([getTranslations("Services"), getLocale()]);
 
   return (
     <section id="servicios" aria-labelledby="services-title" className={styles.section}>
@@ -30,20 +30,10 @@ export default async function Services() {
         <div className={styles.collection}>
           {capabilities.map(({ key, id, layout }) => {
             const examples: ProjectExample[] = t.raw(`${key}.examples`);
-            const sizes = layout === "study"
-              ? "(max-width: 680px) 92vw, (max-width: 1504px) 44vw, 40rem"
-              : "(max-width: 860px) 92vw, (max-width: 1050px) 44vw, (max-width: 1504px) 54vw, 48rem";
-
             return (
               <article key={key} id={id} aria-labelledby={`${id}-title`} data-layout={layout} className={styles.capability}>
                 <div className={styles.visual}>
-                  <Image
-                    src={`/images/capabilities/${key}.webp`}
-                    alt=""
-                    fill
-                    sizes={sizes}
-                    className={styles.image}
-                  />
+                  <CapabilityVisual kind={key} locale={locale} />
                 </div>
                 <div className={styles.details}>
                   <h3 id={`${id}-title`}>{t(`${key}.title`)}</h3>

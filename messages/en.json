@@ -260,6 +260,14 @@
     "intro": "We work inside the operation. The same engineers who spend time with your team design the first version, take it into production and come back to see how it holds up.",
     "caseLabel": "Illustrative example",
     "caseTitle": "An order arrives by email",
+    "diagram": {
+      "order": "Order",
+      "units": "Units",
+      "customer": "Customer",
+      "original": "Original",
+      "approved": "Approved",
+      "recorded": "Recorded"
+    },
     "steps": [
       {
         "title": "Follow a real case.",

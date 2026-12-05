@@ -1,11 +1,11 @@
 .section {
-  --paper: #f8f4ed;
-  --accent: #e3be8a;
-  --secondary: #c4c6cd;
-  --rule: #fbf4e82a;
+  --paper: #eff5ff;
+  --accent: #86ddff;
+  --secondary: #bfcee4;
+  --rule: #b9d5fa33;
   background:
-    radial-gradient(ellipse at 14% 8%, #24364b83 0%, transparent 42%),
-    linear-gradient(165deg, #141c28, #101721 58%, #131b26);
+    radial-gradient(ellipse at 16% 4%, #173c8280 0%, transparent 44%),
+    linear-gradient(155deg, #0b1830, #071426 58%, #0b1a32);
   color: var(--paper);
   padding-block: clamp(4rem, 7.3vw, 8.25rem) clamp(3.75rem, 6vw, 6rem);
 }
@@ -61,6 +61,7 @@
 }
 
 .journey {
+  min-width: 0;
   margin-top: clamp(2.75rem, 5.7vw, 5.75rem);
 }
 
@@ -73,7 +74,7 @@
 }
 
 .caseHeading span {
-  color: #bfc0c5;
+  color: #afc2de;
   font: 500 .65rem/1.45 var(--font-mono);
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -94,6 +95,8 @@
 
 .chapters {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -101,6 +104,8 @@
 
 .chapter {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   align-content: center;
   gap: 1.35rem;
   padding-block: clamp(2rem, 5vw, 3.6rem);
@@ -117,7 +122,7 @@
   display: flex;
   align-items: center;
   gap: .75rem;
-  color: #b9b8be;
+  color: #afc2de;
   font: 550 .69rem/1.4 var(--font-mono);
   letter-spacing: .06em;
   font-variant-numeric: tabular-nums;
@@ -184,20 +189,17 @@
   position: relative;
   margin: 0;
   overflow: hidden;
-  background: #302e30;
+  border: 1px solid #5781ba64;
+  border-radius: .72rem;
+  background: #071426;
 }
 
 .inlineScene {
-  aspect-ratio: 1.29;
+  width: 100%;
+  min-width: 0;
+  min-height: 15.75rem;
+  aspect-ratio: 1.24;
 }
-
-.photo {
-  object-fit: cover;
-  object-position: 50% 52%;
-}
-
-[data-scene="design"] .photo { object-position: 51% 55%; }
-[data-scene="production"] .photo { object-position: 54% 57%; }
 
 .frameCaption {
   position: absolute;
@@ -207,8 +209,8 @@
   align-items: center;
   gap: .7rem;
   padding: 2.3rem clamp(1rem, 1.9vw, 1.5rem) .92rem;
-  background: linear-gradient(180deg, transparent, #0a0f17ea 72%);
-  color: #fff8ef;
+  background: linear-gradient(180deg, transparent, #071321f0 72%);
+  color: #eff6ff;
   font-size: clamp(.85rem, 1.14vw, .98rem);
   font-weight: 620;
   line-height: 1.35;
@@ -217,7 +219,7 @@
 .frameCaption::before {
   flex: 0 0 1rem;
   height: 1px;
-  background: #f2cca2;
+  background: #72dcff;
   content: "";
 }
 
@@ -271,8 +273,10 @@
   }
 
   .stageFrame {
-    height: min(39rem, calc(100svh - 11.25rem));
-    box-shadow: 0 22px 41px -30px #030407d4;
+    width: 100%;
+    aspect-ratio: 1.58;
+    max-height: calc(100svh - 11.25rem);
+    box-shadow: 0 22px 41px -30px #020816d4;
   }
 
   .stageScene {
@@ -298,11 +302,11 @@
   .progress span {
     width: clamp(.65rem, 1.7vw, 1.4rem);
     height: 2px;
-    background: #777d88;
+    background: #617c9e;
   }
 
-  .progress span[data-complete="true"] { background: #c1a686; }
-  .progress span[data-current="true"] { background: #f2cca2; }
+  .progress span[data-complete="true"] { background: #4b90e6; }
+  .progress span[data-current="true"] { background: #86e0ff; }
 
   .chapter {
     min-height: clamp(22rem, 49svh, 32rem);
@@ -321,12 +325,5 @@
     .stageScene[data-active="true"] {
       transition-delay: 0s;
     }
-
-    .stageScene .photo {
-      transform: scale(1.027);
-      transition: transform .58s ease;
-    }
-
-    .stageScene[data-active="true"] .photo { transform: scale(1); }
   }
 }
