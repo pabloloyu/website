@@ -17,7 +17,14 @@
     "title": "Software e IA <em>para el trabajo real.</em>",
     "subtitle": "Trabajamos con tu equipo en la operación diaria. Conectamos tus sistemas, automatizamos tareas y construimos software a medida.",
     "cta": "Hablemos de tu operación",
-    "work": "Explorar industrias"
+    "work": "Explorar industrias",
+    "motionLabel": "Flujo de ejemplo",
+    "motionTitle": "Del dato a la decisión",
+    "motion": {
+      "sources": { "title": "Fuentes conectadas", "description": "ERP, CRM y documentos" },
+      "ai": { "title": "Procesamiento con IA", "description": "Clasifica y detecta excepciones" },
+      "review": { "title": "Revisión del equipo", "description": "Validá los casos antes de avanzar" }
+    }
   },
   "Industries": {
     "title": "Industrias que atendemos",
@@ -70,6 +77,12 @@
     "title": "Qué construimos",
     "intro": "Hacemos el software que usa tu equipo, los productos que llegan a tus clientes y la infraestructura que los conecta.",
     "clients": "Conocé a los equipos",
+    "visuals": {
+      "operations": ["Pendiente", "En curso", "Listo"],
+      "products": ["Catálogo", "Ficha de producto"],
+      "ai": ["¿Cuál es el procedimiento?", "Encontré el procedimiento en Operaciones.", "Ver fuente"],
+      "infrastructure": ["ERP", "CRM", "Datos unificados"]
+    },
     "operations": {
       "title": "Software de gestión",
       "description": "Reunimos el trabajo de distintas áreas en una herramienta donde cada persona ve qué tiene a cargo y qué sigue.",
@@ -258,23 +271,48 @@
     "title": "Quien escucha el problema",
     "accent": "también lo resuelve.",
     "intro": "Trabajamos dentro de la operación. El mismo equipo que acompaña a la gente en su trabajo diario diseña la primera versión, la pone en producción y vuelve a revisar cómo se usa.",
-    "photoAlt": "Pablo Loyúdice en el estudio de NoCoda.",
+    "caseLabel": "Ejemplo ilustrativo",
+    "caseTitle": "Un pedido que llega por mail",
     "steps": [
       {
         "title": "Seguimos un caso real.",
-        "description": "Pedimos ver el último pedido, reclamo o cierre. Quien lo resolvió nos muestra cada paso, incluida esa planilla que solo conoce su equipo."
+        "description": "Abrimos el último pedido con la persona que lo cargó. Vemos cómo pasa del PDF a una planilla y qué datos tiene que volver a escribir.",
+        "visualTitle": "El recorrido actual",
+        "visualItems": [
+          { "label": "Entrada", "value": "Pedido PDF por mail" },
+          { "label": "Paso manual", "value": "Copiar datos a una planilla" },
+          { "label": "Destino", "value": "Cargar el pedido en el ERP" }
+        ]
       },
       {
         "title": "Diseñamos con quienes lo usan.",
-        "description": "Dibujamos el recorrido de los datos, ubicamos la traba y acordamos qué tendría que cambiar. Probamos una primera versión con la misma gente que nos abrió la puerta."
+        "description": "Probamos un flujo que lee el PDF y prepara el pedido. Quien lo carga nos indica qué datos validar y cuándo necesita revisar una excepción.",
+        "visualTitle": "El prototipo",
+        "visualItems": [
+          { "label": "Leer", "value": "Extraer productos y cantidades" },
+          { "label": "Validar", "value": "Comparar con catálogo y cliente" },
+          { "label": "Revisar", "value": "Mostrar diferencias al equipo" }
+        ]
       },
       {
         "title": "Construimos la infraestructura.",
-        "description": "Conectamos las herramientas existentes, ordenamos los datos y definimos permisos. La aplicación, los modelos de IA y las integraciones comparten una base que el equipo puede operar."
+        "description": "Conectamos el correo, el catálogo y el ERP. Definimos quién puede aprobar y dejamos el documento original asociado a cada pedido.",
+        "visualTitle": "Los sistemas conectados",
+        "visualItems": [
+          { "label": "Correo", "value": "Recibir PDF y guardar el original" },
+          { "label": "Catálogo", "value": "Consultar datos de productos" },
+          { "label": "ERP", "value": "Registrar pedidos aprobados" }
+        ]
       },
       {
         "title": "Nos quedamos en producción.",
-        "description": "Acompañamos las primeras semanas de uso, monitoreamos errores y ajustamos con casos nuevos. El equipo aprende a operar el sistema y sabe a quién llamar cuando algo cambia."
+        "description": "Revisamos con el equipo los primeros pedidos y las excepciones. Ajustamos las reglas cuando aparecen formatos nuevos y dejamos a la vista qué se procesó.",
+        "visualTitle": "El flujo en producción",
+        "visualItems": [
+          { "label": "Seguimiento", "value": "Ver el ingreso de cada pedido" },
+          { "label": "Excepciones", "value": "Revisar lo que quedó pendiente" },
+          { "label": "Trazabilidad", "value": "Consultar origen y aprobación" }
+        ]
       }
     ]
   },
@@ -316,7 +354,8 @@
     "programBody": "En BEFORE AI, la dirección trabaja durante un día y medio con sus propios procesos. Sale con prioridades, responsables y un plan para los próximos 90 días.",
     "programLink": "Explorá BEFORE AI",
     "dataTitle": "Conectar los datos.",
-    "dataBody": "En dos a cuatro semanas trazamos el recorrido de un dato y diseñamos su integración. Cuando la operación lo requiere, trabajamos con Snowflake para reunir fuentes y definir quién puede usarlas.",
+    "platforms": "Plataformas de datos",
+    "dataBody": "En dos a cuatro semanas trazamos el recorrido de un dato y diseñamos su integración. Evaluamos opciones como Snowflake, BigQuery y PostgreSQL según tus fuentes, permisos y necesidades.",
     "dataLink": "Hablemos de tus datos",
     "buildTitle": "Pasar de piloto a producción.",
     "buildBody": "Construimos, probamos y operamos el sistema con tu equipo. Podés ver un ejemplo propio en NoCoda.TV, donde un flujo editorial convierte una noticia en una nota ilustrada.",

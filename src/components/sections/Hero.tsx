@@ -1,8 +1,9 @@
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { CALENDLY_URL } from "@/lib/constants";
 import ClientMarquee from "./ClientMarquee";
 import styles from "./Hero.module.css";
+
+const flow = ["sources", "ai", "review"] as const;
 
 export default async function Hero() {
   const t = await getTranslations("Hero");
@@ -19,16 +20,23 @@ export default async function Hero() {
               <a className={styles.work} href="#industrias">{t("work")} <span aria-hidden="true">↓</span></a>
             </div>
           </div>
-          <div className={styles.visual}>
-            <Image
-              src="/images/hero/engineering.webp"
-              alt=""
-              fill
-              preload
-              sizes="(max-width: 820px) 90vw, (max-width: 1504px) 42vw, 600px"
-              className={styles.image}
-            />
-          </div>
+          <figure className={styles.visual}>
+            <figcaption className={styles.caption}>
+              <span>{t("motionLabel")}</span>
+              <strong>{t("motionTitle")}</strong>
+            </figcaption>
+            <ol className={styles.flow} role="list">
+              {flow.map((step) => (
+                <li className={styles.step} data-step={step} key={step}>
+                  <span className={styles.glyph} aria-hidden="true" />
+                  <div className={styles.node}>
+                    <strong>{t(`motion.${step}.title`)}</strong>
+                    <span>{t(`motion.${step}.description`)}</span>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </figure>
         </div>
       </section>
       <ClientMarquee />

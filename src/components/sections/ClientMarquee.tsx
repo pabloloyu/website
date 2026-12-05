@@ -58,14 +58,13 @@ export default function ClientMarquee() {
                 <li
                   key={client.key}
                   className={styles.tile}
-                  data-dark={client.darkTile || undefined}
                   data-client={client.key}
                   title={duplicate ? undefined : client.mark}
                 >
                   <Image
-                    src={client.logo}
-                    width={240}
-                    height={86}
+                    src={`/client-marks/marquee/${client.key}.webp`}
+                    width={320}
+                    height={128}
                     unoptimized
                     loading="eager"
                     alt={duplicate ? "" : client.mark}

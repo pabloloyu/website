@@ -30,54 +30,81 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .85rem;
+  gap: clamp(.95rem, 1.7vw, 1.6rem);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.grid > li {
+  min-width: 0;
+}
+
 .card {
   display: grid;
   height: 100%;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: .45rem 1rem;
-  padding: clamp(1.25rem, 2.6vw, 2.5rem);
+  grid-template-rows: auto 1fr;
   border: 1px solid #d1dcec;
-  border-radius: 1rem;
+  border-radius: .9rem;
   background: #fff;
+  box-shadow: 0 10px 22px -18px #243d68a3;
 }
 
 .card:is(:hover, :focus-visible) {
-  border-color: #9ab7ed;
-  background: #f8fbff;
+  border-color: #8eabe5;
 }
 
-.card h3 {
-  font-size: clamp(1.4rem, 2.3vw, 2rem);
+.media {
+  position: relative;
+  display: block;
+  height: clamp(11rem, 19vw, 18.25rem);
+  overflow: hidden;
+  border-radius: calc(.9rem - 1px) calc(.9rem - 1px) 0 0;
+  background: #dbe4ef;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.grid > li[data-industry="construccion"] .image { object-position: center 43%; }
+.grid > li[data-industry="alimentos"] .image { object-position: center 28%; }
+
+.body {
+  display: grid;
+  align-content: start;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .48rem clamp(.75rem, 1.5vw, 1.5rem);
+  padding: clamp(1.1rem, 2.15vw, 2rem);
+}
+
+.body h3 {
+  font-size: clamp(1.45rem, 2.3vw, 2.1rem);
   font-weight: 620;
-  letter-spacing: -.045em;
-  line-height: 1.15;
-  text-wrap: balance;
+  letter-spacing: -.05em;
+  line-height: 1.13;
 }
 
-.card p {
+.body p {
   grid-column: 1;
   max-width: 42ch;
   color: var(--muted);
   line-height: 1.5;
+  text-wrap: pretty;
 }
 
 .arrow {
   grid-column: 2;
-  grid-row: 1 / 3;
-  align-self: center;
+  grid-row: 1 / span 2;
+  align-self: start;
   display: grid;
   place-items: center;
-  width: 2.25rem;
+  width: clamp(2.25rem, 3.4vw, 3.15rem);
   aspect-ratio: 1;
   border-radius: 50%;
   background: #edf3ff;
   color: #1154dd;
+  font-size: 1.15rem;
 }
 
 .card:is(:hover, :focus-visible) .arrow {
@@ -85,9 +112,30 @@
   color: #fff;
 }
 
+@media (min-width: 1001px) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .grid > li { grid-column: span 5; }
+  .grid > li[data-wide] { grid-column: span 7; }
+  .grid > li[data-industry="fintech"] .image { object-position: center 40%; }
+  .media { height: clamp(14.75rem, 22vw, 20.25rem); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .image { transition: transform .22s ease-out; }
+  .card:hover .image { transform: scale(1.025); }
+}
+
 @media (max-width: 680px) {
   .heading,
   .grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .media {
+    height: auto;
+    aspect-ratio: 1.65;
   }
 }

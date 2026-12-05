@@ -1,8 +1,7 @@
 .section {
-  --logo-gap: clamp(1.5rem, 3vw, 4rem);
-  --logo-width: clamp(10.5rem, 14.5vw, 15rem);
-  --logo-height: clamp(4.65rem, 6.5vw, 6.15rem);
-  padding: .48rem 0 clamp(1.15rem, 2vw, 1.8rem);
+  --logo-gap: clamp(.6rem, 1.8vw, 2.1rem);
+  --logo-width: clamp(6rem, 9.8vw, 8.6rem);
+  padding: .22rem 0 .85rem;
   border-block: 1px solid #dce3ef;
   background: #fff;
   color: #122341;
@@ -10,7 +9,7 @@
 
 .bar {
   width: min(100%, 94rem);
-  margin: 0 auto .35rem;
+  margin: 0 auto;
   padding-inline: var(--gutter, 5vw);
   display: flex;
   align-items: center;
@@ -103,36 +102,21 @@
 }
 
 .tile {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   flex: 0 0 var(--logo-width);
   width: var(--logo-width);
-  height: var(--logo-height);
-  border-radius: .65rem;
-  background: white;
 }
-
-.tile[data-dark] { background: #1c2b52; }
 
 .mark {
-  width: 84%;
-  height: 76%;
   display: block;
-  object-fit: contain;
+  width: 100%;
+  height: auto;
 }
-
-.tile[data-client="elliecare"] .mark,
-.tile[data-client="martis"] .mark,
-.tile[data-client="psima"] .mark,
-.tile[data-client="ulc"] .mark { height: 83%; }
 
 @media (min-width: 2400px) {
   .track { animation-duration: 68s; }
 }
 
 @media (prefers-reduced-motion: reduce), print {
-  .section { padding-bottom: 1.1rem; }
   .control, .group[aria-hidden="true"] { display: none; }
   .window { mask-image: none; }
   .track { width: auto; animation: none; }
@@ -143,7 +127,6 @@
     padding-inline: var(--gutter, 5vw);
     flex-wrap: wrap;
     justify-content: center;
-    gap: .75rem clamp(.65rem, 1.3vw, 1.5rem);
+    gap: .2rem var(--logo-gap);
   }
-  .tile { flex-basis: clamp(8rem, 12.5vw, 12.5rem); height: clamp(4.2rem, 5.6vw, 5.4rem); }
 }

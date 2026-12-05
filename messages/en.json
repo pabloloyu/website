@@ -17,7 +17,14 @@
     "title": "Software and AI <em>for real work.</em>",
     "subtitle": "We work alongside your team in day-to-day operations. We connect your systems, automate tasks and build custom software.",
     "cta": "Talk about your operations",
-    "work": "Explore industries"
+    "work": "Explore industries",
+    "motionLabel": "Sample workflow",
+    "motionTitle": "From data to decisions",
+    "motion": {
+      "sources": { "title": "Connected sources", "description": "ERP, CRM and documents" },
+      "ai": { "title": "AI processing", "description": "Sorts records and flags exceptions" },
+      "review": { "title": "Team review", "description": "Validate cases before moving forward" }
+    }
   },
   "Industries": {
     "title": "Industries we serve",
@@ -70,6 +77,12 @@
     "title": "What we build",
     "intro": "We build the software your team relies on, the products your customers use and the infrastructure that connects them.",
     "clients": "Meet the teams",
+    "visuals": {
+      "operations": ["To do", "In progress", "Done"],
+      "products": ["Catalog", "Product details"],
+      "ai": ["What's the procedure?", "I found the procedure in Operations.", "Source"],
+      "infrastructure": ["ERP", "CRM", "Unified data"]
+    },
     "operations": {
       "title": "Internal tools",
       "description": "We build shared tools for work that crosses teams, so each person can see what they own and what happens next.",
@@ -258,23 +271,48 @@
     "title": "The people who listen",
     "accent": "are the ones who build.",
     "intro": "We work inside the operation. The same engineers who spend time with your team design the first version, take it into production and come back to see how it holds up.",
-    "photoAlt": "Pablo Loyúdice at the NoCoda studio.",
+    "caseLabel": "Illustrative example",
+    "caseTitle": "An order arrives by email",
     "steps": [
       {
         "title": "Follow a real case.",
-        "description": "We ask to see the last order, complaint or month-end close. The person who handled it walks us through each step, including the spreadsheet only their team knows about."
+        "description": "We open the latest order with the person who entered it. We see how it moves from a PDF to a spreadsheet and which fields they have to type again.",
+        "visualTitle": "The current workflow",
+        "visualItems": [
+          { "label": "Intake", "value": "PDF order arrives by email" },
+          { "label": "Manual step", "value": "Copy data to a spreadsheet" },
+          { "label": "Destination", "value": "Enter the order in the ERP" }
+        ]
       },
       {
         "title": "Design with the people using it.",
-        "description": "We map how information travels, pinpoint the bottleneck and agree on what should change. The people who showed us the problem try the first version."
+        "description": "We prototype a workflow that reads the PDF and prepares the order. The people who enter orders tell us which fields to validate and when they need to review a discrepancy.",
+        "visualTitle": "The prototype",
+        "visualItems": [
+          { "label": "Read", "value": "Extract products and quantities" },
+          { "label": "Validate", "value": "Check catalog and customer records" },
+          { "label": "Review", "value": "Show discrepancies to the team" }
+        ]
       },
       {
         "title": "Build the infrastructure.",
-        "description": "We connect existing tools, organise the data and define access. Applications, AI models and integrations share a foundation the team can operate."
+        "description": "We connect the inbox, the catalog and the ERP. We define who can approve an order and link the original document to every record.",
+        "visualTitle": "Connected systems",
+        "visualItems": [
+          { "label": "Inbox", "value": "Receive the PDF and store the original" },
+          { "label": "Catalog", "value": "Look up product data" },
+          { "label": "ERP", "value": "Record approved orders" }
+        ]
       },
       {
         "title": "Stay involved in production.",
-        "description": "We work through the first weeks of use, monitor errors and adjust as new cases come in. The team learns to run the system and knows whom to call when things change."
+        "description": "We review the first orders and exceptions with the team. We adjust the rules as new formats come in and make it easy to see what was processed.",
+        "visualTitle": "The live workflow",
+        "visualItems": [
+          { "label": "Tracking", "value": "See when each order arrived" },
+          { "label": "Exceptions", "value": "Review anything still pending" },
+          { "label": "Audit trail", "value": "Check the source and approval" }
+        ]
       }
     ]
   },
@@ -316,7 +354,8 @@
     "programBody": "During BEFORE AI, leaders spend a day and a half working through their own operations. They leave with priorities, named owners and a plan for the next 90 days.",
     "programLink": "Explore BEFORE AI in Spanish",
     "dataTitle": "Connect the data.",
-    "dataBody": "In two to four weeks, we trace how data moves and design the integration. When the workflow calls for it, we use Snowflake to bring sources together and define who can access them.",
+    "platforms": "Data platforms",
+    "dataBody": "In two to four weeks, we trace how data moves and design the integration. We assess options such as Snowflake, BigQuery and PostgreSQL based on your sources, permissions and needs.",
     "dataLink": "Talk through your data",
     "buildTitle": "Take a pilot into production.",
     "buildBody": "We build, test and operate the system with your team. See one of our own at work in NoCoda.TV, where an editorial workflow turns a news item into an illustrated story.",

@@ -32,16 +32,18 @@ export default async function WhyNoCoda() {
             <a href={`${LEARN_URL}/programa`} hrefLang="es" className={styles.link}>{t("programLink")} <span aria-hidden="true">↗</span></a>
           </article>
           <article className={styles.path}>
-            <div className={`${styles.art} ${styles.snow}`} aria-hidden="true">
-              <div className={styles.brand}>Snowflake</div>
+            <figure className={`${styles.art} ${styles.data}`}>
+              <figcaption className={styles.dataHeading}>{t("platforms")}</figcaption>
               <div className={styles.dataFlow}>
                 <div className={styles.sources}><span>ERP</span><span>CRM</span></div>
-                <div className={styles.connector} />
-                <div className={styles.database}>
-                  <Image loading="eager" src="/snowflake-mark.svg" width={146} height={139} alt="" />
-                </div>
+                <span className={styles.connector} aria-hidden="true" />
+                <ul className={styles.platforms} role="list">
+                  <li>Snowflake</li>
+                  <li>BigQuery</li>
+                  <li>PostgreSQL</li>
+                </ul>
               </div>
-            </div>
+            </figure>
             <h3>{t("dataTitle")}</h3>
             <p>{t("dataBody")}</p>
             <a href={CALENDLY_URL} className={styles.link}>{t("dataLink")} <span aria-hidden="true">↗</span></a>
