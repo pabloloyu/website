@@ -14,17 +14,10 @@
     "cta": "Hablemos"
   },
   "Hero": {
-    "title": "Software e IA <em>para el trabajo real.</em>",
-    "subtitle": "Trabajamos con tu equipo en la operación diaria. Conectamos tus sistemas, automatizamos tareas y construimos software a medida.",
+    "title": "Tus sistemas, <em>trabajando juntos.</em>",
+    "subtitle": "Diseñamos software a medida y automatizamos procesos con IA, junto al equipo que los opera.",
     "cta": "Hablemos de tu operación",
-    "work": "Explorar industrias",
-    "motionLabel": "Flujo de ejemplo",
-    "motionTitle": "Del dato a la decisión",
-    "motion": {
-      "sources": { "title": "Fuentes conectadas", "description": "ERP, CRM y documentos" },
-      "ai": { "title": "Procesamiento con IA", "description": "Clasifica y detecta excepciones" },
-      "review": { "title": "Revisión del equipo", "description": "Validá los casos antes de avanzar" }
-    }
+    "work": "Explorar industrias"
   },
   "Industries": {
     "title": "Industrias que atendemos",
