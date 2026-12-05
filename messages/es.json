@@ -70,12 +70,6 @@
     "title": "Qué construimos",
     "intro": "Hacemos el software que usa tu equipo, los productos que llegan a tus clientes y la infraestructura que los conecta.",
     "clients": "Conocé a los equipos",
-    "visuals": {
-      "operations": ["Pendiente", "En curso", "Listo"],
-      "products": ["Catálogo", "Ficha de producto"],
-      "ai": ["¿Cuál es el procedimiento?", "Encontré el procedimiento en Operaciones.", "Ver fuente"],
-      "infrastructure": ["ERP", "CRM", "Datos unificados"]
-    },
     "operations": {
       "title": "Software de gestión",
       "description": "Reunimos el trabajo de distintas áreas en una herramienta donde cada persona ve qué tiene a cargo y qué sigue.",

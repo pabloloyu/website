@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import styles from "./HowWeWorkJourney.module.css";
 
@@ -16,22 +17,14 @@ type Props = {
   steps: JourneyStep[];
 };
 
-const sceneKinds = ["inbox", "design", "systems", "production"];
-const stickyViewport = "(min-width: 920px) and (min-height: 670px)";
+const sceneKinds = ["inbox", "design", "systems", "production"] as const;
+const stickyViewport = "(min-width: 940px) and (min-height: 670px)";
+const imageSizes = "(max-width: 780px) 90vw, (max-width: 939px) 704px, (max-height: 669px) 704px, (max-width: 1504px) 55vw, 760px";
 
-function Scene({ step, index }: { step: JourneyStep; index: number }) {
+function WorkbenchImage({ scene }: { scene: (typeof sceneKinds)[number] }) {
   return (
-    <figure className={styles.scene} data-scene={sceneKinds[index]}>
-      <figcaption className={styles.sceneTitle}>{step.visualTitle}</figcaption>
-      <dl className={styles.items}>
-        {step.visualItems.map(({ label, value }) => (
-          <div className={styles.item} key={label}>
-            <dt>{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
-    </figure>
+    <Image src={`/images/method/${scene}.webp`} alt="" fill sizes={imageSizes}
+      loading={scene === "inbox" ? "eager" : "lazy"} className={styles.photo} />
   );
 }
 
@@ -80,35 +73,47 @@ export default function HowWeWorkJourney({ caseLabel, caseTitle, steps }: Props)
       <div className={styles.stage} aria-hidden="true" data-active-chapter={active + 1}>
         <div className={styles.stageHeader}>
           {caseHeading}
-          <span className={styles.counter}>{active + 1} / {steps.length}</span>
+          <div className={styles.progress}>
+            {steps.map((step, index) => (
+              <span key={step.title} data-complete={index < active} data-current={index === active} />
+            ))}
+          </div>
         </div>
-        <div className={styles.stageScenes}>
-          {steps.map((step, index) => (
-            <div className={styles.stageScene} data-active={index === active} key={step.title}>
-              <Scene step={step} index={index} />
+        <figure className={styles.stageFrame}>
+          {sceneKinds.map((scene, index) => (
+            <div className={styles.stageScene} data-scene={scene} data-active={index === active} key={scene}>
+              <WorkbenchImage scene={scene} />
             </div>
           ))}
-        </div>
-        <div className={styles.progress}>
-          {steps.map((step, index) => (
-            <span key={step.title} data-complete={index < active} data-current={index === active} />
-          ))}
-        </div>
+          <figcaption className={styles.frameCaption}>{steps[active].visualTitle}</figcaption>
+        </figure>
       </div>
 
       <ol ref={chapters} className={styles.chapters} role="list">
-        {steps.map((step, index) => (
-          <li className={styles.chapter} data-active={index === active} key={step.title}>
-            <div className={styles.story}>
-              <span className={styles.stepNumber} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-              <div>
+        {sceneKinds.map((scene, index) => {
+          const step = steps[index];
+          return (
+            <li className={styles.chapter} data-active={index === active} key={scene}>
+              <figure className={styles.inlineScene} data-scene={scene}>
+                <WorkbenchImage scene={scene} />
+                <figcaption className={styles.frameCaption}>{step.visualTitle}</figcaption>
+              </figure>
+              <div className={styles.story}>
+                <p className={styles.stepNumber} aria-hidden="true">{String(index + 1).padStart(2, "0")}</p>
                 <h3>{step.title}</h3>
                 <p>{step.description}</p>
               </div>
-            </div>
-            <div className={styles.inlineScene}><Scene step={step} index={index} /></div>
-          </li>
-        ))}
+              <dl className={styles.notes}>
+                {step.visualItems.map(({ label, value }) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </li>
+          );
+        })}
       </ol>
     </div>
   );

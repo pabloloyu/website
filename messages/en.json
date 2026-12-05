@@ -70,12 +70,6 @@
     "title": "What we build",
     "intro": "We build the software your team relies on, the products your customers use and the infrastructure that connects them.",
     "clients": "Meet the teams",
-    "visuals": {
-      "operations": ["To do", "In progress", "Done"],
-      "products": ["Catalog", "Product details"],
-      "ai": ["What's the procedure?", "I found the procedure in Operations.", "Source"],
-      "infrastructure": ["ERP", "CRM", "Unified data"]
-    },
     "operations": {
       "title": "Internal tools",
       "description": "We build shared tools for work that crosses teams, so each person can see what they own and what happens next.",
