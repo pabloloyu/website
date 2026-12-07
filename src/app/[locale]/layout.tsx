@@ -8,6 +8,7 @@ import { inter } from "@/lib/fonts";
 import { SITE_URL, SITE_NAME, SOCIAL_LINKS } from "@/lib/constants";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import WebsiteAnalytics from "@/components/layout/WebsiteAnalytics";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -106,6 +107,7 @@ export default async function LocaleLayout({
           {children}
           <Footer />
         </NextIntlClientProvider>
+        {process.env.NOCODA_METRICS_INGEST_URL && process.env.NOCODA_METRICS_SECRET && <WebsiteAnalytics />}
       </body>
     </html>
   );
