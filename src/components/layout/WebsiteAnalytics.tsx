@@ -49,7 +49,11 @@ function readSession(): VisitSession {
 }
 
 function report(path: string, action: { kind: "pageview" } | { kind: "contact_click"; target: ContactTarget }) {
+  const before = activeSession?.id;
   const session = readSession();
+  // A click can start a new visit in a tab left open: without its pageview,
+  // contacts would outnumber visits.
+  if (action.kind !== "pageview" && session.id !== before) report(path, { kind: "pageview" });
   const event: WebsiteEvent = {
     id: crypto.randomUUID(),
     sessionId: session.id,
@@ -63,7 +67,8 @@ function report(path: string, action: { kind: "pageview" } | { kind: "contact_cl
     method: "POST",
     mode: "same-origin",
     credentials: "omit",
-    referrerPolicy: "no-referrer",
+    // Con "no-referrer" Safari manda Origin: null y /api/analytics rechaza el evento.
+    referrerPolicy: "strict-origin",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(event),
     keepalive: true,

@@ -1,6 +1,8 @@
 import { parseWebsiteEvent } from "@/lib/website-analytics";
 
 const maxBodyBytes = 1024;
+// Same rule as the CRM applies to lumis.live and uopi.ai, so the three sites compare.
+const automated = /bot|crawl|spider|headless|lighthouse|NoCodaTesteo/i;
 
 function respond(status: number) {
   return new Response(null, { status, headers: { "Cache-Control": "no-store" } });
@@ -55,6 +57,7 @@ export async function POST(request: Request) {
   }
   const doNotTrack = request.headers.get("dnt")?.toLowerCase();
   if (request.headers.get("sec-gpc") === "1" || doNotTrack === "1" || doNotTrack === "yes") return respond(204);
+  if (automated.test(request.headers.get("user-agent") ?? "")) return respond(204);
   if (request.headers.get("content-type")?.split(";", 1)[0].trim().toLowerCase() !== "application/json") return respond(415);
 
   const input = await readPayload(request);
