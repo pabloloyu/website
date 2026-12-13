@@ -12,7 +12,7 @@ export type ContactTarget = (typeof contactTargets)[number];
 type Visit = { id: string; sessionId: string; path: string; source: TrafficSource; device: DeviceKind };
 
 export type WebsiteEvent = Visit & (
-  { kind: "pageview"; target?: never } | { kind: "contact_click"; target: ContactTarget }
+  { kind: "pageview"; visitorId?: string; target?: never } | { kind: "contact_click"; target: ContactTarget }
 );
 
 const publicPaths = new Set([
@@ -32,17 +32,45 @@ export function isTrafficSource(value: unknown): value is TrafficSource {
   return trafficSources.some((source) => source === value);
 }
 
+const visitorKey = "nocoda.website.visitor.v1";
+const visitorTimeout = 30 * 24 * 60 * 60_000;
+
+// Only called for page views after checking the browser's privacy preferences.
+export function readVisitorId(now = Date.now()): string | undefined {
+  try {
+    const raw = localStorage.getItem(visitorKey);
+    let stored;
+    try {
+      stored = raw && JSON.parse(raw);
+    } catch {
+      // Replace an unreadable entry rather than losing future measurements.
+    }
+    const age = now - stored?.lastSeenAt;
+    const id = isUuid(stored?.id) && Number.isFinite(stored.lastSeenAt) && age >= 0 && age < visitorTimeout
+      ? stored.id
+      : crypto.randomUUID();
+    localStorage.setItem(visitorKey, JSON.stringify({ id, lastSeenAt: now }));
+    return id;
+  } catch {
+    // A blocked or full store must not create a new visitor on every page.
+    return undefined;
+  }
+}
+
 export function parseWebsiteEvent(value: unknown): WebsiteEvent | undefined {
   if (!value || typeof value !== "object" || Array.isArray(value)) return;
 
-  const { id, sessionId, path, source, device, kind, target } = value as Record<string, unknown>;
+  const { id, sessionId, visitorId, path, source, device, kind, target } = value as Record<string, unknown>;
   const fieldCount = Object.keys(value).length;
   if (!isUuid(id) || !isUuid(sessionId) || !isAnalyticsPath(path) || !isTrafficSource(source)) return;
   const recordedDevice = deviceKinds.find((item) => item === device);
   if (!recordedDevice) return;
 
   const visit = { id, sessionId, path, source, device: recordedDevice };
-  if (kind === "pageview" && fieldCount === 6 && target === undefined) return { ...visit, kind };
+  if (kind === "pageview" && target === undefined) {
+    if (fieldCount === 6) return { ...visit, kind };
+    if (fieldCount === 7 && isUuid(visitorId)) return { ...visit, kind, visitorId };
+  }
 
   const recordedTarget = contactTargets.find((item) => item === target);
   if (kind === "contact_click" && fieldCount === 7 && recordedTarget) return { ...visit, kind, target: recordedTarget };

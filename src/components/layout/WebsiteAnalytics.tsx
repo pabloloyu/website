@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import {
-  classifyContactTarget, classifyDevice, classifyTrafficSource, isAnalyticsPath, isTrafficSource, isUuid,
+  classifyContactTarget, classifyDevice, classifyTrafficSource, isAnalyticsPath, isTrafficSource, isUuid, readVisitorId,
   type ContactTarget, type TrafficSource, type WebsiteEvent,
 } from "@/lib/website-analytics";
 
@@ -60,7 +60,7 @@ function report(path: string, action: { kind: "pageview" } | { kind: "contact_cl
     path,
     source: session.source,
     device: classifyDevice(navigator.userAgent, navigator.maxTouchPoints),
-    ...action,
+    ...(action.kind === "pageview" ? { ...action, visitorId: readVisitorId() } : action),
   };
 
   void fetch("/api/analytics", {
