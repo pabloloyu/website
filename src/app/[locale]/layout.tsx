@@ -5,7 +5,7 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { routing } from "@/i18n/routing";
 import { inter } from "@/lib/fonts";
-import { SITE_URL, SITE_NAME, SOCIAL_LINKS } from "@/lib/constants";
+import { SITE_URL, SITE_NAME, SOCIAL_LINKS, WHATSAPP_URL } from "@/lib/constants";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import WebsiteAnalytics from "@/components/layout/WebsiteAnalytics";
@@ -107,6 +107,13 @@ export default async function LocaleLayout({
           {children}
           <Footer />
         </NextIntlClientProvider>
+        <a
+          className="studio-whatsapp"
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={locale === "es" ? "Escribile a Pablo por WhatsApp" : "Message Pablo on WhatsApp"}
+        />
         {process.env.NOCODA_METRICS_INGEST_URL && process.env.NOCODA_METRICS_SECRET && <WebsiteAnalytics />}
       </body>
     </html>

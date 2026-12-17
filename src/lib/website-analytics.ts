@@ -1,4 +1,4 @@
-import { DATA_CENTERS_PATH, INDUSTRIES_PATH } from "./constants";
+import { DATA_CENTERS_PATH, INDUSTRIES_PATH, WHATSAPP_URL } from "./constants";
 import { industrySlugs } from "./industries";
 
 export const trafficSources = ["direct", "instagram", "youtube", "linkedin", "search", "email", "referral"] as const;
@@ -117,7 +117,8 @@ export function classifyDevice(userAgent: string, touchPoints: number): DeviceKi
   return /Mobi|iPhone|Android|Windows Phone/i.test(userAgent) ? "mobile" : "desktop";
 }
 
-export function classifyContactTarget(url: URL): "calendly" | "email" | undefined {
+export function classifyContactTarget(url: URL): ContactTarget | undefined {
+  if (url.href === WHATSAPP_URL) return "whatsapp";
   if (url.protocol === "https:" && url.hostname === "calendly.com") return "calendly";
   if (url.protocol === "mailto:" && url.pathname.toLowerCase() === "hola@nocoda.ai") return "email";
 }

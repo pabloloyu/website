@@ -1,6 +1,7 @@
 export const SITE_URL = "https://www.nocoda.ai";
 export const SITE_NAME = "NoCoda";
 export const CALENDLY_URL = "https://calendly.com/hola-nocoda/30min";
+export const WHATSAPP_URL = "https://wa.me/5491133501462";
 export const LEARN_URL = "https://learn.nocoda.ai";
 export const TV_URL = "https://nocoda.tv";
 export const DATA_CENTERS_PATH = "/datacenters";

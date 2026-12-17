@@ -1,7 +1,8 @@
 // Run with: npx tsx --test scripts/website-analytics.test.ts
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { isUuid, parseWebsiteEvent, readVisitorId } from "../src/lib/website-analytics";
+import { WHATSAPP_URL } from "../src/lib/constants";
+import { classifyContactTarget, isUuid, parseWebsiteEvent, readVisitorId } from "../src/lib/website-analytics";
 
 const page = {
   kind: "pageview",
@@ -11,6 +12,15 @@ const page = {
   device: "desktop",
   path: "/es",
 };
+
+test("only the studio WhatsApp link reports a contact, without the phone number", () => {
+  assert.match(WHATSAPP_URL, /^https:\/\/wa\.me\/\d+$/);
+  const target = classifyContactTarget(new URL(WHATSAPP_URL));
+  assert.equal(target, "whatsapp");
+  assert.equal(classifyContactTarget(new URL("https://wa.me/123")), undefined);
+  const click = { ...page, kind: "contact_click", target };
+  assert.deepEqual(parseWebsiteEvent(click), click);
+});
 
 test("the proxy accepts a visitor UUID only on a page view and preserves older events", () => {
   const visitorId = crypto.randomUUID();
