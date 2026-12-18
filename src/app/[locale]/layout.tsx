@@ -5,7 +5,7 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { routing } from "@/i18n/routing";
 import { inter } from "@/lib/fonts";
-import { SITE_URL, SITE_NAME, SOCIAL_LINKS, WHATSAPP_URL } from "@/lib/constants";
+import { COMPANIES, SITE_URL, SITE_NAME, SOCIAL_LINKS, WHATSAPP_URL } from "@/lib/constants";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import WebsiteAnalytics from "@/components/layout/WebsiteAnalytics";
@@ -23,7 +23,13 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Metadata" });
 
-  const socialImage = { url: `/images/nocoda-${locale}.jpg?v=worktable`, width: 1200, height: 630, alt: t("title") };
+  const socialImage = {
+    url: `/images/nocoda-empresas-${locale}.jpg`,
+    width: 1200, height: 630,
+    alt: locale === "es"
+      ? "NoCoda, ingeniería de software e IA. Lumis y Uopi son empresas de NoCoda."
+      : "NoCoda, software and AI engineering. Lumis and Uopi are NoCoda companies.",
+  };
 
   return {
     title: t("title"),
@@ -86,6 +92,9 @@ export default async function LocaleLayout({
       locale === "es"
         ? "Estudio de ingeniería que construye software, infraestructura y sistemas de IA junto a los equipos que los usan."
         : "An engineering studio building software, infrastructure and AI systems alongside the teams that use them.",
+    subOrganization: Object.values(COMPANIES).map(({ name, url }) => ({
+      "@type": "Organization", name, url,
+    })),
     sameAs: [SOCIAL_LINKS.linkedin, SOCIAL_LINKS.youtube],
   };
 

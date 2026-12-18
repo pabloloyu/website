@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { CompanyFeature } from "@/components/companies/CompanyShowcase";
 import IndustryCaseStory from "@/components/visuals/IndustryCaseStory";
 import { Link } from "@/i18n/navigation";
 import { CALENDLY_URL, INDUSTRIES_PATH, SITE_NAME, SITE_URL } from "@/lib/constants";
@@ -55,6 +56,7 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
   const t = await getTranslations("Industries");
   const { name, headline, description, workflows, example, preview } = getIndustries(locale)[industrySlug];
   const caseFlow = getIndustryCaseFlow(locale, industrySlug);
+  const company = industrySlug === "construccion" ? "uopi" : industrySlug === "alimentos" ? "lumis" : null;
   const contact = new URL(CALENDLY_URL);
   contact.searchParams.set("utm_source", "nocoda");
   contact.searchParams.set("utm_content", industrySlug);
@@ -121,9 +123,17 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
               </div>
             ))}
           </dl>
-          <a href={contact.href} className={`studio-button ${styles.workflowContact}`}>
-            {t("cta")} <span aria-hidden="true">↗</span>
-          </a>
+          <div className={styles.workflowContact}>
+            <a href={contact.href} className="studio-button">
+              {t("cta")} <span aria-hidden="true">↗</span>
+            </a>
+            {company && (
+              <aside className={styles.company}>
+                <h3>{locale === "es" ? "Una empresa de NoCoda" : "A NoCoda company"}</h3>
+                <CompanyFeature company={company} es={locale === "es"} />
+              </aside>
+            )}
+          </div>
         </div>
       </section>
     </main>

@@ -1,23 +1,24 @@
 {
   "Metadata": {
     "title": "NoCoda | Ingeniería de producto, datos e IA",
-    "description": "Trabajamos con tu equipo para entender el negocio, desarrollar productos digitales, conectar tus sistemas y operar la infraestructura que los sostiene."
+    "description": "En NoCoda desarrollamos software a medida e integramos IA a tu operación. Conocé nuestras empresas Lumis y Uopi y probá sus soluciones."
   },
   "Navbar": {
-    "services": "Qué construimos",
+    "services": "Servicios",
     "industries": "Industrias",
     "howWeWork": "Cómo trabajamos",
     "clients": "Clientes",
     "navigation": "Navegación principal",
     "menu": "Menú",
     "close": "Cerrar",
-    "cta": "Hablemos"
+    "cta": "Hablemos",
+    "companies": "Empresas"
   },
   "Hero": {
-    "title": "Tus sistemas, <em>trabajando juntos.</em>",
-    "subtitle": "Diseñamos software a medida y automatizamos procesos con IA, junto al equipo que los opera.",
-    "cta": "Hablemos de tu operación",
-    "work": "Explorar industrias"
+    "title": "Ingeniería de <em>software e IA.</em>",
+    "subtitle": "Creamos software a medida para conectar tus sistemas y automatizar procesos.",
+    "cta": "Agendar llamada",
+    "work": "Ver servicios"
   },
   "Industries": {
     "title": "Industrias que atendemos",
@@ -185,7 +186,7 @@
       },
       "ieb": {
         "sector": "Servicios financieros",
-        "what": "Grupo IEB es un holding argentino con empresas en finanzas, tecnología, real estate y construcción.",
+        "what": "Grupo IEB reúne empresas argentinas de finanzas, tecnología, desarrollo inmobiliario y construcción.",
         "did": "Desarrollamos plataformas internas y herramientas de gestión para equipos del grupo.",
         "subject": "Plataformas internas"
       },
@@ -370,6 +371,7 @@
     "program": "Formación ejecutiva",
     "newsroom": "Redacción con IA",
     "contact": "Contacto",
-    "top": "Volver arriba"
+    "top": "Volver arriba",
+    "companies": "Empresas de NoCoda"
   }
 }

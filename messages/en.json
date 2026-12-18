@@ -1,23 +1,24 @@
 {
   "Metadata": {
     "title": "NoCoda | Product engineering, data and AI",
-    "description": "We join your team to understand the business, build digital products, connect your systems and run the infrastructure they depend on."
+    "description": "At NoCoda we build custom software and integrate AI into your operations. Explore our companies Lumis and Uopi and try their interactive demos."
   },
   "Navbar": {
     "industries": "Industries",
-    "services": "What we build",
+    "services": "Services",
     "howWeWork": "How we work",
     "clients": "Clients",
     "navigation": "Main navigation",
     "menu": "Menu",
     "close": "Close",
-    "cta": "Let’s talk"
+    "cta": "Let’s talk",
+    "companies": "Companies"
   },
   "Hero": {
-    "title": "Your systems, <em>working together.</em>",
-    "subtitle": "We build custom software and automate workflows with AI, alongside the team that runs them.",
-    "cta": "Talk about your operations",
-    "work": "Explore industries"
+    "title": "Software and <em>AI engineering.</em>",
+    "subtitle": "We build custom software to connect your systems and automate your workflows.",
+    "cta": "Book a call",
+    "work": "Our services"
   },
   "Industries": {
     "title": "Industries we serve",
@@ -185,7 +186,7 @@
       },
       "ieb": {
         "sector": "Financial services",
-        "what": "Grupo IEB is an Argentine holding company with businesses in finance, technology, real estate and construction.",
+        "what": "Grupo IEB brings together Argentine companies in finance, technology, real estate and construction.",
         "did": "We built internal platforms and management tools for teams across the group.",
         "subject": "Internal platforms"
       },
@@ -370,6 +371,7 @@
     "program": "Executive education",
     "newsroom": "AI newsroom",
     "contact": "Contact",
-    "top": "Back to top"
+    "top": "Back to top",
+    "companies": "NoCoda companies"
   }
 }

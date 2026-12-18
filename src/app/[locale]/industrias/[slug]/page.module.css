@@ -170,7 +170,7 @@
 }
 
 .example h2,
-.workflow h2 {
+.workflowHeading h2 {
   max-width: 19ch;
   margin-inline-start: -.033em;
   font-size: clamp(2.55rem, 5.15vw, 5.3rem);
@@ -207,9 +207,26 @@
   font-size: clamp(2.4rem, 4.4vw, 4.25rem);
 }
 
-.workflowContact {
-  grid-area: contact;
-  justify-self: start;
+.workflowContact { grid-area: contact; }
+
+.company { margin-block-start: clamp(1.75rem, 3vw, 3rem); }
+
+.company > h3 {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-block-end: .85rem;
+  color: var(--industry-copy);
+  font-size: .94rem;
+  font-weight: 580;
+  letter-spacing: -.02em;
+}
+
+.company > h3::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--industry-rule);
 }
 
 .steps {

@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import Brand from "./Brand";
-import { LEARN_URL, SOCIAL_LINKS, TV_URL } from "@/lib/constants";
+import { COMPANIES, LEARN_URL, SOCIAL_LINKS, TV_URL } from "@/lib/constants";
 
 export default async function Footer() {
   const t = await getTranslations("Footer");
@@ -9,6 +9,12 @@ export default async function Footer() {
       <div className="studio-wrap">
         <div className="studio-footer__main">
           <div><Brand onDark /><p className="studio-footer__mission">{t("description")}</p></div>
+          <div className="studio-footer__group">
+            <h2>{t("companies")}</h2>
+            {Object.values(COMPANIES).map(({ name, url }) => (
+              <a key={url} href={url}>{name}<i aria-hidden="true">↗</i></a>
+            ))}
+          </div>
           <div className="studio-footer__group">
             <h2>{t("explore")}</h2>
             <a href={LEARN_URL}>BEFORE AI <span>{t("program")}</span><i aria-hidden="true">↗</i></a>

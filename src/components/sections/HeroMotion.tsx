@@ -1,34 +1,32 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { mountSculpture } from "@/components/visuals/studioSculpture";
 import styles from "./Hero.module.css";
 
-const ribbons = ["inlet", "bridge", "outlet"];
-
-export function HeroArt() {
+export default function HeroMotion() {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const surface = canvas.current;
+    if (!surface) return;
+    const preference = matchMedia("(prefers-reduced-motion: reduce)");
+    let cleanup: (() => void) | undefined;
+    function start() {
+      cleanup?.();
+      if (surface && !preference.matches) cleanup = mountSculpture(surface);
+    }
+    start();
+    preference.addEventListener("change", start);
+    return () => {
+      preference.removeEventListener("change", start);
+      cleanup?.();
+    };
+  }, []);
   return (
     <div className={styles.art} aria-hidden="true">
-      <div className={styles.grid} />
-      <div className={styles.streams}>
-        <i />
-        <i />
-        <i />
-        <i />
-        <i />
-      </div>
-    </div>
-  );
-}
-
-export default function HeroMotion() {
-  return (
-    <div className={styles.stage} data-hero-entry aria-hidden="true">
-      <div className={styles.cover} data-hero-cover />
-      <div className={styles.sculpture} data-hero-sculpture>
-        {ribbons.map((ribbon) => (
-          <div className={styles.ribbon} data-ribbon={ribbon} key={ribbon}>
-            <div className={styles.volume} />
-            <div className={styles.face} />
-            <div className={styles.scan} />
-          </div>
-        ))}
+      <div className={styles.light} />
+      <div className={styles.object}>
+        <canvas ref={canvas} />
       </div>
     </div>
   );

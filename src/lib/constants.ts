@@ -13,8 +13,16 @@ export const SOCIAL_LINKS = {
 } as const;
 
 export const NAV_SECTIONS = [
+  { id: "empresas", labelKey: "companies" },
   { id: "servicios", labelKey: "services" },
   { id: "industrias", labelKey: "industries" },
   { id: "clientes", labelKey: "clients" },
   { id: "como-trabajamos", labelKey: "howWeWork" },
 ] as const;
+
+export const COMPANIES = {
+  lumis: { name: "Lumis", url: "https://lumis.live/", logo: "/brand/lumis.svg" },
+  uopi: { name: "Uopi", url: "https://uopi.ai/", logo: "/brand/uopi.webp" },
+} as const;
+
+export type Company = keyof typeof COMPANIES;
